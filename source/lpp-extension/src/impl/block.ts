@@ -1,0 +1,1033 @@
+import type * as ScratchBlocks from 'blockly/core'
+import {
+  BlocklyInstance,
+  Block,
+  Category,
+  Extension,
+  Reporter,
+  Input,
+  Command,
+  Button
+} from './blockly'
+
+interface FieldImageButton {
+  new (
+    src: string,
+    width: number,
+    height: number,
+    callback: () => void,
+    opt_alt: string,
+    flip_rtl: boolean,
+    noPadding: boolean
+  ): ScratchBlocks.Field<string>
+}
+interface MutableBlock extends Block {
+  length: number
+}
+function isMutableBlock(block: Block): block is MutableBlock {
+  const v = block as MutableBlock
+  return typeof v.length === 'number'
+}
+
+const initalizeField = (() => {
+  let cache: FieldImageButton
+  return function initalizeField(Blockly: BlocklyInstance) {
+    interface Size {
+      height: number
+      width: number
+    }
+    type SizeConstructor = {
+      new (width: number, height: number): Size
+    }
+    const scratchBlocks = Blockly as BlocklyInstance & {
+      bindEventWithChecks_(
+        a: unknown,
+        b: unknown,
+        c: unknown,
+        d: unknown
+      ): unknown
+      BlockSvg: {
+        SEP_SPACE_X: number
+      }
+    }
+    const v = Blockly.FieldImage as unknown as ScratchBlocks.FieldImage & {
+      new (...args: unknown[]): {
+        fieldGroup_: unknown
+        mouseDownWrapper_: unknown
+        onMouseDown_: unknown
+        init(): void
+        getSvgRoot(): SVGGElement | null
+        render_(): void
+        size_: Size
+      }
+    }
+    return (
+      cache ??
+      (cache = class FieldImageButton extends v {
+        constructor(
+          src: string,
+          width: number,
+          height: number,
+          private callback: () => void,
+          opt_alt: string,
+          flip_rtl: boolean,
+          private padding: boolean
+        ) {
+          super(src, width, height, opt_alt, flip_rtl)
+        }
+        init() {
+          if (this.fieldGroup_) {
+            return
+          }
+          super.init()
+          this.mouseDownWrapper_ = scratchBlocks.bindEventWithChecks_(
+            this.getSvgRoot(),
+            'mousedown',
+            this,
+            this.onMouseDown_
+          )
+          const svgRoot = this.getSvgRoot()
+          if (svgRoot) {
+            svgRoot.style.cursor = 'pointer'
+          }
+        }
+        showEditor_() {
+          if (this.callback) {
+            this.callback()
+          }
+        }
+        getSize(): Size {
+          if (!this.size_.width) {
+            this.render_()
+          }
+          if (this.padding) return this.size_
+          return new (this.size_.constructor as SizeConstructor)(
+            Math.max(1, this.size_.width - scratchBlocks.BlockSvg.SEP_SPACE_X),
+            this.size_.height
+          )
+        }
+        EDITABLE = true
+      } as unknown as FieldImageButton)
+    )
+  }
+})()
+
+const plusImage =
+  'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC' +
+  '9zdmciIHZlcnNpb249IjEuMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48cGF0aCBkPSJNMT' +
+  'ggMTBoLTR2LTRjMC0xLjEwNC0uODk2LTItMi0ycy0yIC44OTYtMiAybC4wNzEgNGgtNC4wNz' +
+  'FjLTEuMTA0IDAtMiAuODk2LTIgMnMuODk2IDIgMiAybDQuMDcxLS4wNzEtLjA3MSA0LjA3MW' +
+  'MwIDEuMTA0Ljg5NiAyIDIgMnMyLS44OTYgMi0ydi00LjA3MWw0IC4wNzFjMS4xMDQgMCAyLS' +
+  '44OTYgMi0ycy0uODk2LTItMi0yeiIgZmlsbD0id2hpdGUiIC8+PC9zdmc+Cg=='
+const minusImage =
+  'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAw' +
+  'MC9zdmciIHZlcnNpb249IjEuMSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0Ij48cGF0aCBkPS' +
+  'JNMTggMTFoLTEyYy0xLjEwNCAwLTIgLjg5Ni0yIDJzLjg5NiAyIDIgMmgxMmMxLjEwNCAw' +
+  'IDItLjg5NiAyLTJzLS44OTYtMi0yLTJ6IiBmaWxsPSJ3aGl0ZSIgLz48L3N2Zz4K'
+
+export function defineExtension(
+  id: string,
+  color: string,
+  runtime: VM.Runtime,
+  translate: typeof Scratch.translate
+): Extension {
+  const Plus = (
+    Blockly: BlocklyInstance,
+    block: MutableBlock
+  ): ScratchBlocks.Field<string> => {
+    const FieldImageButton = initalizeField(Blockly)
+    return new FieldImageButton(
+      plusImage,
+      15,
+      15,
+      () => {
+        if (block.mutationToDom && block.domToMutation) {
+          Blockly.Events.setGroup(true)
+          const state = block.mutationToDom()
+          const oldExtraState = Blockly.Xml.domToText(state)
+          const length = state.getAttribute('length')
+          if (length !== null) {
+            state.setAttribute('length', String(parseInt(length, 10) + 1))
+          }
+          block.domToMutation(state)
+          block.initSvg()
+          block.render()
+          Blockly.Events.fire(
+            new Blockly.Events.BlockChange(
+              block,
+              'mutation',
+              'length',
+              oldExtraState,
+              Blockly.Xml.domToText(block.mutationToDom())
+            )
+          )
+          Blockly.Events.setGroup(false)
+        }
+      },
+      '+',
+      false,
+      true
+    )
+  }
+  const Minus = (
+    Blockly: BlocklyInstance,
+    block: MutableBlock
+  ): ScratchBlocks.Field<string> => {
+    const FieldImageButton = initalizeField(Blockly)
+    return new FieldImageButton(
+      minusImage,
+      15,
+      15,
+      () => {
+        if (block.mutationToDom && block.domToMutation) {
+          Blockly.Events.setGroup(true)
+          const state = block.mutationToDom()
+          const oldExtraState = Blockly.Xml.domToText(state)
+          const length = state.getAttribute('length')
+          if (length !== null) {
+            state.setAttribute(
+              'length',
+              String(Math.max(0, parseInt(length, 10) - 1))
+            )
+          }
+          block.domToMutation(state)
+          block.initSvg()
+          block.render()
+          Blockly.Events.fire(
+            new Blockly.Events.BlockChange(
+              block,
+              'mutation',
+              'length',
+              oldExtraState,
+              Blockly.Xml.domToText(block.mutationToDom())
+            )
+          )
+          Blockly.Events.setGroup(false)
+        }
+      },
+      '-',
+      false,
+      true
+    )
+  }
+  const updateButton = (
+    Blockly: BlocklyInstance,
+    block: MutableBlock,
+    minValue: number = 0,
+    maxValue: number = Infinity
+  ) => {
+    if (block.length !== undefined) {
+      block.removeInput('MINUS', true)
+      block.removeInput('PLUS', true)
+      const start = block.inputList[0]?.name
+      if (block.length < maxValue) {
+        block.appendDummyInput('PLUS').appendField(Plus(Blockly, block))
+        if (start) block.moveInputBefore('PLUS', start)
+      }
+      if (block.length > minValue) {
+        block.appendDummyInput('MINUS').appendField(Minus(Blockly, block))
+        if (start) block.moveInputBefore('MINUS', start)
+      }
+    }
+  }
+  function cleanInputs(id: string, targetInput: string[]) {
+    const target = runtime.getEditingTarget()
+    if (!target) return
+    const block = target.blocks.getBlock(id)
+    if (!block) return
+    const inputs = block.inputs
+    for (const name of Object.keys(inputs)) {
+      const input = inputs[name]
+      if (targetInput.includes(name)) {
+        const blocks = target.blocks as VM.Blocks & {
+          deleteBlock(id: string | null): void
+        }
+        const targetBlock = blocks.getBlock(input.block)
+        if (!targetBlock || targetBlock.opcode === 'text') {
+          blocks.deleteBlock(input.block)
+          blocks.deleteBlock(input.shadow)
+        } else {
+          targetBlock.parent = null
+          targetBlock.topLevel = true
+        }
+        delete inputs[name]
+      }
+    }
+  }
+  return new Extension(id, color)
+    .register(
+      new Button(
+        'documentation',
+        () =>
+          `📫 ${translate({ id: 'lpp.documentation', default: 'Open documentation', description: 'Documentation button.' })}`
+      )
+    )
+    .register(
+      new Category(
+        () =>
+          `#️ ${translate({ id: 'lpp.category.builtin', default: 'Builtin', description: 'Builtin category.' })}`
+      )
+        .register(
+          'builtinType',
+          Reporter.Round((Blockly, block) => () => {
+            block.setTooltip(
+              translate({
+                id: 'lpp.tooltip.builtin.type',
+                default:
+                  'Predefined builtin data types. Includes everything which language feature requires.',
+                description: 'Builtin types tooltip.'
+              })
+            )
+            block.appendDummyInput().appendField(
+              new Blockly.FieldDropdown([
+                ['Boolean', 'Boolean'],
+                ['Number', 'Number'],
+                ['String', 'String'],
+                ['Array', 'Array'],
+                ['Object', 'Object'],
+                ['Function', 'Function'],
+                ['Promise', 'Promise'],
+                ['DOM', 'DOM']
+              ]) as ScratchBlocks.Field<string>,
+              'value'
+            )
+          })
+        )
+        .register(
+          'builtinError',
+          Reporter.Round((Blockly, block) => () => {
+            block.setTooltip(
+              translate({
+                id: 'lpp.tooltip.builtin.error',
+                default:
+                  'Predefined builtin error types. Includes all errors which builtin classes throw.',
+                description: 'Builtin errors tooltip.'
+              })
+            )
+            block.appendDummyInput().appendField(
+              new Blockly.FieldDropdown([
+                ['Error', 'Error'],
+                ['IllegalInvocationError', 'IllegalInvocationError'],
+                ['SyntaxError', 'SyntaxError']
+              ]) as ScratchBlocks.Field<string>,
+              'value'
+            )
+          })
+        )
+        .register(
+          'builtinUtility',
+          Reporter.Round((Blockly, block) => () => {
+            block.setTooltip(
+              translate({
+                id: 'lpp.tooltip.builtin.utility',
+                default:
+                  'Predefined builtin utility types. Includes methods to process data.',
+                description: 'Builtin utilities tooltip.'
+              })
+            )
+            block.appendDummyInput().appendField(
+              new Blockly.FieldDropdown([
+                ['JSON', 'JSON'],
+                ['Math', 'Math'],
+                ['Canvas', 'Canvas']
+              ]) as ScratchBlocks.Field<string>,
+              'value'
+            )
+          })
+        )
+    )
+    .register(
+      new Category(
+        () =>
+          `🏗 ${translate({ id: 'lpp.category.construct', default: 'Construction', description: 'Construction category.' })}`
+      )
+        .register(
+          'constructLiteral',
+          Reporter.Round((Blockly, block) => () => {
+            block.setTooltip(
+              translate({
+                id: 'lpp.tooltip.construct.literal',
+                default: 'Construct special literals in lpp.',
+                description: 'Literal tooltip.'
+              })
+            )
+            block.appendDummyInput().appendField(
+              new Blockly.FieldDropdown([
+                ['null', 'null'],
+                ['true', 'true'],
+                ['false', 'false'],
+                ['NaN', 'NaN'],
+                ['Infinity', 'Infinity']
+              ]) as ScratchBlocks.Field<string>,
+              'value'
+            )
+          })
+        )
+        // 👇 改回 Square
+        .register(
+          'constructNumber',
+          Reporter.Square((_, block) => () => {
+            block.setTooltip(
+              translate({
+                id: 'lpp.tooltip.construct.Number',
+                default: 'Construct a Number object by Scratch literal.',
+                description: 'Number constructor tooltip.'
+              })
+            )
+            Input.Text(block, 'BEGIN', [
+              translate({
+                id: 'lpp.block.construct.Number',
+                default: 'Number',
+                description: 'Number constructor block.'
+              }),
+              '('
+            ])
+            Input.String(block, 'value', '10')
+            Input.Text(block, 'END', `)`)
+          })
+        )
+        // 👇 改回 Square
+        .register(
+          'constructString',
+          Reporter.Square((_, block) => () => {
+            block.setTooltip(
+              translate({
+                id: 'lpp.tooltip.construct.String',
+                default: 'Construct a String object by Scratch literal.',
+                description: 'String constructor tooltip.'
+              })
+            )
+            Input.Text(block, 'BEGIN', [
+              translate({
+                id: 'lpp.block.construct.String',
+                default: 'String',
+                description: 'String constructor block.'
+              }),
+              '('
+            ])
+            Input.String(block, 'value', '🔤')
+            Input.Text(block, 'END', `)`)
+          })
+        )
+        // 👇 改回 Square
+        .register(
+          'constructArray',
+          Reporter.Square((Blockly, block) => ({
+            init() {
+              block.setTooltip(
+                translate({
+                  id: 'lpp.tooltip.construct.Array',
+                  default:
+                    'Construct an Array object with specified structure. Use "+" to add or "-" to remove an element.',
+                  description: 'Array constructor tooltip.'
+                })
+              )
+              const property = block as MutableBlock
+              Input.Text(block, 'BEGIN', '[')
+              Input.Text(block, 'END', ']')
+              property.length = 0
+              updateButton(Blockly, property)
+            },
+            mutationToDom() {
+              const elem = document.createElement('mutation')
+              if (isMutableBlock(block)) {
+                elem.setAttribute('length', String(block.length))
+              }
+              return elem
+            },
+            domToMutation(mutation: HTMLElement) {
+              const length = parseInt(mutation.getAttribute('length') ?? '0', 10)
+              if (isMutableBlock(block)) {
+                if (length > block.length) {
+                  for (let i = block.length; i < length; i++) {
+                    if (i > 0) {
+                      block.appendDummyInput(`COMMA_${i}`).appendField(',')
+                      block.moveInputBefore(`COMMA_${i}`, 'END')
+                    }
+                    Input.Any(block, `ARG_${i}`)
+                    block.moveInputBefore(`ARG_${i}`, 'END')
+                  }
+                } else {
+                  Blockly.Events.disable()
+                  const removeList: string[] = []
+                  for (let i = length; i < block.length; i++) {
+                    removeList.push(`ARG_${i}`, `COMMA_${i}`)
+                  }
+                  removeList.forEach(v => block.removeInput(v, true))
+                  cleanInputs(block.id, removeList)
+                  Blockly.Events.enable()
+                }
+                block.length = length
+                updateButton(Blockly, block)
+              }
+            }
+          }))
+        )
+        // 👇 改回 Square
+        .register(
+          'constructObject',
+          Reporter.Square((Blockly, block) => ({
+            init() {
+              block.setTooltip(
+                translate({
+                  id: 'lpp.tooltip.construct.Object',
+                  default:
+                    'Construct an Object object with specified structure. Use "+" to add or "-" to remove an element.',
+                  description: 'Object constructor tooltip.'
+                })
+              )
+              const property = block as MutableBlock
+              Input.Text(block, 'BEGIN', '{')
+              Input.Text(block, 'END', '}')
+              property.length = 0
+              updateButton(Blockly, property)
+            },
+            mutationToDom() {
+              const elem = document.createElement('mutation')
+              if (isMutableBlock(block)) {
+                elem.setAttribute('length', String(block.length))
+              }
+              return elem
+            },
+            domToMutation(mutation: HTMLElement) {
+              const length = parseInt(mutation.getAttribute('length') ?? '0', 10)
+              if (isMutableBlock(block)) {
+                if (length > block.length) {
+                  for (let i = block.length; i < length; i++) {
+                    if (i > 0) {
+                      block.appendDummyInput(`COMMA_${i}`).appendField(',')
+                      block.moveInputBefore(`COMMA_${i}`, 'END')
+                    }
+                    Input.String(block, `KEY_${i}`, '')
+                    Input.Text(block, `COLON_${i}`, ':')
+                    Input.Any(block, `VALUE_${i}`)
+                    block.moveInputBefore(`VALUE_${i}`, 'END')
+                    block.moveInputBefore(`COLON_${i}`, `VALUE_${i}`)
+                    block.moveInputBefore(`KEY_${i}`, `COLON_${i}`)
+                  }
+                } else {
+                  Blockly.Events.disable()
+                  const removeList: string[] = []
+                  for (let i = length; i < block.length; i++) {
+                    removeList.push(
+                      `KEY_${i}`,
+                      `COLON_${i}`,
+                      `VALUE_${i}`,
+                      `COMMA_${i}`
+                    )
+                  }
+                  removeList.forEach(v => block.removeInput(v, true))
+                  cleanInputs(block.id, removeList)
+                  Blockly.Events.enable()
+                }
+                block.length = length
+                updateButton(Blockly, block)
+              }
+            }
+          }))
+        )
+        // 👇 改回 Square
+        .register(
+          'constructFunction',
+          Reporter.Square((Blockly, block) => ({
+            init() {
+              block.setTooltip(
+                translate({
+                  id: 'lpp.tooltip.construct.Function',
+                  default:
+                    'Construct an Function object. Use "+" to add or "-" to remove an argument.',
+                  description: 'Function constructor tooltip.'
+                })
+              )
+              const property = block as MutableBlock
+              Input.Text(block, 'BEGIN', [
+                translate({
+                  id: 'lpp.block.construct.Function',
+                  default: 'function',
+                  description: 'Function constructor block.'
+                }),
+                '('
+              ])
+              Input.Text(block, 'END', ')')
+              Input.Statement(block, 'SUBSTACK')
+              property.length = 0
+              updateButton(Blockly, property)
+            },
+            mutationToDom() {
+              const elem = document.createElement('mutation')
+              if (isMutableBlock(block)) {
+                elem.setAttribute('length', String(block.length))
+              }
+              return elem
+            },
+            domToMutation(mutation: HTMLElement) {
+              const length = parseInt(mutation.getAttribute('length') ?? '0', 10)
+              if (isMutableBlock(block)) {
+                if (length > block.length) {
+                  for (let i = block.length; i < length; i++) {
+                    if (i > 0) {
+                      block.appendDummyInput(`COMMA_${i}`).appendField(',')
+                      block.moveInputBefore(`COMMA_${i}`, 'END')
+                    }
+                    Input.String(block, `ARG_${i}`, '')
+                    block.moveInputBefore(`ARG_${i}`, 'END')
+                  }
+                } else {
+                  Blockly.Events.disable()
+                  const removeList: string[] = []
+                  for (let i = length; i < block.length; i++) {
+                    removeList.push(`ARG_${i}`, `COMMA_${i}`)
+                  }
+                  removeList.forEach(v => block.removeInput(v, true))
+                  cleanInputs(block.id, removeList)
+                  Blockly.Events.enable()
+                }
+                block.length = length
+                updateButton(Blockly, block)
+              }
+            }
+          }))
+        )
+        // 👇 改回 Square
+        .register(
+          'constructAsyncFunction',
+          Reporter.Square((Blockly, block) => ({
+            init() {
+              block.setTooltip(
+                translate({
+                  id: 'lpp.tooltip.construct.AsyncFunction',
+                  default:
+                    'Construct an asynchronous Function object. Use "+" to add or "-" to remove an argument.',
+                  description: 'Asynchronous function constructor tooltip.'
+                })
+              )
+              const property = block as MutableBlock
+              Input.Text(block, 'BEGIN', [
+                translate({
+                  id: 'lpp.block.construct.AsyncFunction',
+                  default: 'async function',
+                  description: 'Asynchronous function constructor block.'
+                }),
+                '('
+              ])
+              Input.Text(block, 'END', ')')
+              Input.Statement(block, 'SUBSTACK')
+              property.length = 0
+              updateButton(Blockly, property)
+            },
+            mutationToDom() {
+              const elem = document.createElement('mutation')
+              if (isMutableBlock(block)) {
+                elem.setAttribute('length', String(block.length))
+              }
+              return elem
+            },
+            domToMutation(mutation: HTMLElement) {
+              const length = parseInt(mutation.getAttribute('length') ?? '0', 10)
+              if (isMutableBlock(block)) {
+                if (length > block.length) {
+                  for (let i = block.length; i < length; i++) {
+                    if (i > 0) {
+                      block.appendDummyInput(`COMMA_${i}`).appendField(',')
+                      block.moveInputBefore(`COMMA_${i}`, 'END')
+                    }
+                    Input.String(block, `ARG_${i}`, '')
+                    block.moveInputBefore(`ARG_${i}`, 'END')
+                  }
+                } else {
+                  Blockly.Events.disable()
+                  const removeList: string[] = []
+                  for (let i = length; i < block.length; i++) {
+                    removeList.push(`ARG_${i}`, `COMMA_${i}`)
+                  }
+                  removeList.forEach(v => block.removeInput(v, true))
+                  cleanInputs(block.id, removeList)
+                  Blockly.Events.enable()
+                }
+                block.length = length
+                updateButton(Blockly, block)
+              }
+            }
+          }))
+        )
+    )
+    .register(
+      new Category(
+        () =>
+          `🔣 ${translate({ id: 'lpp.category.operator', default: 'Operator', description: 'Operator category.' })}`
+      )
+        // 👇 改回 Square
+        .register(
+          'binaryOp',
+          Reporter.Square((Blockly, block) => ({
+            init() {
+              block.setTooltip(
+                translate({
+                  id: 'lpp.tooltip.operator.binaryOp',
+                  default: 'Do binary operations.',
+                  description: 'Binary operations tooltip.'
+                })
+              )
+              block.appendDummyInput('END')
+              const property = block as MutableBlock
+              property.length = 0
+              if (block.domToMutation && block.mutationToDom)
+                block.domToMutation(block.mutationToDom())
+              updateButton(Blockly, property, 2)
+            },
+            mutationToDom() {
+              const elem = document.createElement('mutation')
+              if (isMutableBlock(block)) {
+                elem.setAttribute('length', String(block.length))
+              }
+              return elem
+            },
+            domToMutation(mutation: HTMLElement) {
+              const length = Math.max(
+                2,
+                parseInt(mutation.getAttribute('length') ?? '0', 10)
+              )
+              if (isMutableBlock(block)) {
+                if (length > block.length) {
+                  for (let i = block.length; i < length; i++) {
+                    if (i > 0) {
+                      block.appendDummyInput(`OP_${i}`).appendField(
+                        new Blockly.FieldDropdown([
+                          ['.', '.'],
+                          ['?.', '?.'],
+                          ['**', '**'],
+                          ['*', '*'],
+                          ['/', '/'],
+                          ['+', '+'],
+                          ['%', '%'],
+                          ['-', '-'],
+                          ['<<', '<<'],
+                          ['>>', '>>'],
+                          ['>>>', '>>>'],
+                          ['<', '<'],
+                          ['<=', '<='],
+                          ['>', '>'],
+                          ['>=', '>='],
+                          ['in', 'in'],
+                          ['instanceof', 'instanceof'],
+                          ['==', '=='],
+                          ['!=', '!='],
+                          ['&', '&'],
+                          ['^', '^'],
+                          ['|', '|'],
+                          ['&&', '&&'],
+                          ['||', '||'],
+                          ['=', '='],
+                          [',', ',']
+                        ]) as ScratchBlocks.Field<string>,
+                        `OP_${i}`
+                      )
+                      const fields = runtime
+                        .getEditingTarget()
+                        ?.blocks.getBlock(block.id)?.fields
+                      if (fields && !fields[`OP_${i}`])
+                        fields[`OP_${i}`] = {
+                          id: null,
+                          name: `OP_${i}`,
+                          value: '.'
+                        }
+                      block.moveInputBefore(`OP_${i}`, 'END')
+                    }
+                    Input.String(block, `ARG_${i}`, '')
+                    block.moveInputBefore(`ARG_${i}`, 'END')
+                  }
+                } else {
+                  Blockly.Events.disable()
+                  const removeList: string[] = []
+                  for (let i = length; i < block.length; i++) {
+                    block.removeInput(`OP_${i}`, true)
+                    const fields = runtime
+                      .getEditingTarget()
+                      ?.blocks.getBlock(block.id)?.fields
+                    if (fields) delete fields[`OP_${i}`]
+                    removeList.push(`ARG_${i}`)
+                  }
+                  removeList.forEach(v => block.removeInput(v, true))
+                  cleanInputs(block.id, removeList)
+                  Blockly.Events.enable()
+                }
+                block.length = length
+                updateButton(Blockly, block, 2)
+              }
+            }
+          }))
+        )
+        // 👇 改回 Square
+        .register(
+          'unaryOp',
+          Reporter.Square((Blockly, block) => () => {
+            block.setTooltip(
+              translate({
+                id: 'lpp.tooltip.operator.unaryOp',
+                default: 'Do unary operations.',
+                description: 'Unary operations tooltip.'
+              })
+            )
+            block.appendDummyInput().appendField(
+              new Blockly.FieldDropdown([
+                ['+', '+'],
+                ['-', '-'],
+                ['!', '!'],
+                ['~', '~'],
+                ['...', '...'],
+                ['delete', 'delete'],
+                ['await', 'await'],
+                ['yield', 'yield'],
+                ['yield*', 'yield*']
+              ]) as ScratchBlocks.Field<string>,
+              'op'
+            )
+            Input.Any(block, 'value')
+          })
+        )
+        // 👇 改回 Square
+        .register(
+          'new',
+          Reporter.Square((Blockly, block) => ({
+            init() {
+              block.setTooltip(
+                translate({
+                  id: 'lpp.tooltip.operator.new',
+                  default:
+                    'Construct an instance with given constructor and arguments. Use "+" to add or "-" to remove an argument.',
+                  description: 'New operator tooltip.'
+                })
+              )
+              const property = block as MutableBlock
+              Input.Text(block, 'LABEL', 'new')
+              Input.Any(block, 'fn')
+              Input.Text(block, 'BEGIN', '(')
+              Input.Text(block, 'END', ')')
+              property.length = 0
+              updateButton(Blockly, property)
+            },
+            mutationToDom() {
+              const elem = document.createElement('mutation')
+              if (isMutableBlock(block)) {
+                elem.setAttribute('length', String(block.length))
+              }
+              return elem
+            },
+            domToMutation(mutation: HTMLElement) {
+              const length = parseInt(mutation.getAttribute('length') ?? '0', 10)
+              if (isMutableBlock(block)) {
+                if (length > block.length) {
+                  for (let i = block.length; i < length; i++) {
+                    if (i > 0) {
+                      block.appendDummyInput(`COMMA_${i}`).appendField(',')
+                      block.moveInputBefore(`COMMA_${i}`, 'END')
+                    }
+                    Input.Any(block, `ARG_${i}`)
+                    block.moveInputBefore(`ARG_${i}`, 'END')
+                  }
+                } else {
+                  Blockly.Events.disable()
+                  const removeList: string[] = []
+                  for (let i = length; i < block.length; i++) {
+                    removeList.push(`ARG_${i}`, `COMMA_${i}`)
+                  }
+                  removeList.forEach(v => block.removeInput(v, true))
+                  cleanInputs(block.id, removeList)
+                  Blockly.Events.enable()
+                }
+                block.length = length
+                updateButton(Blockly, block)
+              }
+            }
+          }))
+        )
+        // 👇 改回 Square
+        .register(
+          'call',
+          Reporter.Square((Blockly, block) => ({
+            init() {
+              block.setTooltip(
+                translate({
+                  id: 'lpp.tooltip.operator.call',
+                  default:
+                    'Call function with given arguments. Use "+" to add or "-" to remove an argument.',
+                  description: 'Call operator tooltip.'
+                })
+              )
+              const property = block as MutableBlock
+              Input.Any(block, 'fn')
+              Input.Text(block, 'BEGIN', '(')
+              Input.Text(block, 'END', ')')
+              property.length = 0
+              updateButton(Blockly, property)
+            },
+            mutationToDom() {
+              const elem = document.createElement('mutation')
+              if (isMutableBlock(block)) {
+                elem.setAttribute('length', String(block.length))
+              }
+              return elem
+            },
+            domToMutation(mutation: HTMLElement) {
+              const length = parseInt(mutation.getAttribute('length') ?? '0', 10)
+              if (isMutableBlock(block)) {
+                if (length > block.length) {
+                  for (let i = block.length; i < length; i++) {
+                    if (i > 0) {
+                      block.appendDummyInput(`COMMA_${i}`).appendField(',')
+                      block.moveInputBefore(`COMMA_${i}`, 'END')
+                    }
+                    Input.Any(block, `ARG_${i}`)
+                    block.moveInputBefore(`ARG_${i}`, 'END')
+                  }
+                } else {
+                  Blockly.Events.disable()
+                  const removeList: string[] = []
+                  for (let i = length; i < block.length; i++) {
+                    removeList.push(`ARG_${i}`, `COMMA_${i}`)
+                  }
+                  removeList.forEach(v => block.removeInput(v, true))
+                  cleanInputs(block.id, removeList)
+                  Blockly.Events.enable()
+                }
+                block.length = length
+                updateButton(Blockly, block)
+              }
+            }
+          }))
+        )
+        .register(
+          'self',
+          Reporter.Round((_, block) => () => {
+            block.setTooltip(
+              translate({
+                id: 'lpp.tooltip.operator.self',
+                default:
+                  'Get the reference of self object in function context.',
+                description: 'Self (aka this) tooltip.'
+              })
+            )
+            block.setCheckboxInFlyout(false)
+            Input.Text(block, 'LABEL', 'this')
+          })
+        )
+        .register(
+          'var',
+          Reporter.Round((_, block) => () => {
+            block.setTooltip(
+              translate({
+                id: 'lpp.tooltip.operator.var',
+                default:
+                  'Get the reference of a specified local variable or an argument.',
+                description: 'Variable operator tooltip.'
+              })
+            )
+            Input.Text(
+              block,
+              'LABEL',
+              translate({
+                id: 'lpp.block.operator.var',
+                default: 'var',
+                description: 'Var operator block.'
+              })
+            )
+            Input.String(block, 'name', '📦')
+          })
+        )
+    )
+    .register(
+      new Category(
+        () =>
+          `💬 ${translate({ id: 'lpp.category.statement', default: 'Statement', description: 'Statement category.' })}`
+      )
+        .register(
+          'return',
+          Command(
+            (_, block) => () => {
+              block.setTooltip(
+                translate({
+                  id: 'lpp.tooltip.statement.return',
+                  default: 'Return a value from the function.',
+                  description: 'Return statement tooltip.'
+                })
+              )
+              Input.Text(block, 'LABEL', 'return')
+              Input.Any(block, 'value')
+            },
+            true
+          )
+        )
+        .register(
+          'throw',
+          Command(
+            (_, block) => () => {
+              block.setTooltip(
+                translate({
+                  id: 'lpp.tooltip.statement.throw',
+                  default:
+                    'Throw a value. It will interrupt current control flow immediately.',
+                  description: 'Throw statement tooltip.'
+                })
+              )
+              Input.Text(block, 'LABEL', 'throw')
+              Input.Any(block, 'value')
+            },
+            true
+          )
+        )
+        .register(
+          'scope',
+          Command((_, block) => () => {
+            block.setTooltip(
+              translate({
+                id: 'lpp.tooltip.statement.scope',
+                default: 'Create a lpp scope and execute the code in it.',
+                description: 'Scope statement tooltip.'
+              })
+            )
+            Input.Text(
+              block,
+              'LABEL',
+              translate({
+                id: 'lpp.block.statement.scope',
+                default: 'scope',
+                description: 'Scope statement block.'
+              })
+            )
+            Input.Statement(block, 'SUBSTACK')
+          })
+        )
+        .register(
+          'try',
+          Command((_, block) => () => {
+            block.setTooltip(
+              translate({
+                id: 'lpp.tooltip.statement.try',
+                default:
+                  'Try capturing exceptions in specified statements. If an exception is thrown, set the specified reference to error object, then execute exception handling code.',
+                description: 'Try-catch statement tooltip.'
+              })
+            )
+            Input.Text(block, 'TRY', 'try')
+            Input.Statement(block, 'SUBSTACK')
+            Input.Text(block, 'CATCH', 'catch')
+            Input.Any(block, 'var')
+            Input.Statement(block, 'SUBSTACK_2')
+          })
+        )
+        .register(
+          'nop',
+          Command((_, block) => () => {
+            block.setTooltip(
+              translate({
+                id: 'lpp.tooltip.statement.nop',
+                default:
+                  'Does nothing. It is used to convert a Scratch reporter into a statement.',
+                description: 'No-op block tooltip.'
+              })
+            )
+            Input.Any(block, 'value')
+          })
+        )
+    )
+}

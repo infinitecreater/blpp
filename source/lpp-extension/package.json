@@ -1,0 +1,59 @@
+{
+  "name": "lpp-scratch",
+  "version": "1.0.0",
+  "description": "lpp is a high-level programming language developed by @FurryR.",
+  "main": "dist/index.global.js",
+  "directories": {
+    "doc": "doc"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "lint": "eslint ./src",
+    "lint:type": "tsc --noEmit -p ./tsconfig.json",
+    "fix": "eslint ./src --fix",
+    "start": "tsup src/withL10n.ts && http-server ./dist -p 8080 --cors",
+    "build": "tsup src/withL10n.ts",
+    "build:turbowarp": "tsup src/index.ts && (npx prettier --config turbowarp/.prettierrc --parser acorn < dist/index.global.js) > dist/index.global.formatted.js && rimraf dist/index.global.js",
+    "format": "prettier ./src -c -w",
+    "lint:format": "prettier ./src -c"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/FurryR/lpp-scratch.git"
+  },
+  "author": "FurryR",
+  "developers": [
+    "🐺 @FurryR https://github.com/FurryR - Developer, Test, Translation, Documentation",
+    "🤔 @SimonShiki https://github.com/SimonShiki - Test, Technical support",
+    "🦈 @SharkPool https://github.com/SharkPool-SP - Cover Artist, Technical Support",
+    "⭐ @DilemmaGX https://github.com/DilemmaGX - Test",
+    "😄 @Nights https://github.com/Nightre - Technical support",
+    "🔤 @CST1229 https://github.com/CST1229 - Technical support",
+    "🥚 @Ashimee https://github.com/Ashimee - Test, Technical support",
+    "🐺 @VeroFess https://github.com/VeroFess - Technical support"
+  ],
+  "license": "LGPL-3.0-only",
+  "bugs": {
+    "url": "https://github.com/FurryR/lpp-scratch/issues"
+  },
+  "pre-commit": [
+    "lint",
+    "lint:type",
+    "lint:format"
+  ],
+  "homepage": "https://github.com/FurryR/lpp-scratch#readme",
+  "devDependencies": {
+    "@turbowarp/types": "^0.0.12",
+    "@typescript-eslint/eslint-plugin": "^6.18.1",
+    "@typescript-eslint/parser": "^6.18.1",
+    "blockly": "^10.3.0",
+    "eslint": "^8.56.0",
+    "format-message": "^6.2.4",
+    "http-server": "^14.1.1",
+    "pre-commit": "^1.2.2",
+    "prettier": "^3.2.1",
+    "rimraf": "^5.0.7",
+    "tsup": "^8.0.1",
+    "typescript": "^5.3.3"
+  }
+}
