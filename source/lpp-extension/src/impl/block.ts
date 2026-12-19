@@ -7,6 +7,7 @@ import {
   Reporter,
   Input,
   Command,
+  Hat,
   Button
 } from './blockly'
 
@@ -286,8 +287,7 @@ export function defineExtension(
                 ['Array', 'Array'],
                 ['Object', 'Object'],
                 ['Function', 'Function'],
-                ['Promise', 'Promise'],
-                ['DOM', 'DOM']
+                ['Promise', 'Promise']
               ]) as ScratchBlocks.Field<string>,
               'value'
             )
@@ -329,7 +329,9 @@ export function defineExtension(
               new Blockly.FieldDropdown([
                 ['JSON', 'JSON'],
                 ['Math', 'Math'],
-                ['Canvas', 'Canvas']
+                ['Canvas', 'Canvas'],
+                ['Mouse', 'Mouse'],
+                ['Keyboard', 'Keyboard']
               ]) as ScratchBlocks.Field<string>,
               'value'
             )
@@ -1027,6 +1029,139 @@ export function defineExtension(
               })
             )
             Input.Any(block, 'value')
+          })
+        )
+    )
+    .register(
+      new Category(
+        () =>
+          `🔁 ${translate({ id: 'lpp.category.flow', default: 'Flow', description: 'Flow control category.' })}`
+      )
+        // Main hat — C-shaped entry point that runs its body on project start.
+        .register(
+          'main',
+          Hat((_, block) => () => {
+            block.setTooltip(
+              translate({
+                id: 'lpp.tooltip.flow.main',
+                default: 'Define the main function; its body runs when the project starts.',
+                description: 'Main hat tooltip.'
+              })
+            )
+            Input.Text(
+              block,
+              'LABEL',
+              translate({
+                id: 'lpp.label.flow.main',
+                default: 'define main',
+                description: 'Main function label.'
+              })
+            )
+            Input.Statement(block, 'SUBSTACK')
+          }, true)
+        )
+        .register(
+          'wait',
+          Command((_, block) => () => {
+            block.setTooltip(
+              translate({
+                id: 'lpp.tooltip.flow.wait',
+                default: 'Wait for the given number of seconds.',
+                description: 'Wait tooltip.'
+              })
+            )
+            Input.Text(block, 'LABEL', 'wait')
+            Input.Any(block, 'DURATION')
+          })
+        )
+        .register(
+          'repeat',
+          Command((_, block) => () => {
+            block.setTooltip(
+              translate({
+                id: 'lpp.tooltip.flow.repeat',
+                default: 'Run the statements the given number of times.',
+                description: 'Repeat tooltip.'
+              })
+            )
+            Input.Text(block, 'LABEL', 'repeat')
+            Input.Any(block, 'TIMES')
+            Input.Statement(block, 'SUBSTACK')
+          })
+        )
+        .register(
+          'forever',
+          Command((_, block) => () => {
+            block.setTooltip(
+              translate({
+                id: 'lpp.tooltip.flow.forever',
+                default: 'Run the statements forever.',
+                description: 'Forever tooltip.'
+              })
+            )
+            Input.Text(block, 'LABEL', 'forever')
+            Input.Statement(block, 'SUBSTACK')
+          })
+        )
+        .register(
+          'if',
+          Command((_, block) => () => {
+            block.setTooltip(
+              translate({
+                id: 'lpp.tooltip.flow.if',
+                default: 'Run the statements if the condition is true.',
+                description: 'If tooltip.'
+              })
+            )
+            Input.Text(block, 'LABEL', 'if')
+            Input.Any(block, 'CONDITION')
+            Input.Statement(block, 'SUBSTACK')
+          })
+        )
+        .register(
+          'ifElse',
+          Command((_, block) => () => {
+            block.setTooltip(
+              translate({
+                id: 'lpp.tooltip.flow.ifElse',
+                default: 'Run one of the two statement branches by condition.',
+                description: 'If-else tooltip.'
+              })
+            )
+            Input.Text(block, 'LABEL', 'if')
+            Input.Any(block, 'CONDITION')
+            Input.Text(block, 'ELSE', 'else')
+            Input.Statement(block, 'SUBSTACK')
+            Input.Statement(block, 'SUBSTACK_2')
+          })
+        )
+        .register(
+          'waitUntil',
+          Command((_, block) => () => {
+            block.setTooltip(
+              translate({
+                id: 'lpp.tooltip.flow.waitUntil',
+                default: 'Wait until the condition becomes true.',
+                description: 'Wait-until tooltip.'
+              })
+            )
+            Input.Text(block, 'LABEL', 'wait until')
+            Input.Any(block, 'CONDITION')
+          })
+        )
+        .register(
+          'repeatUntil',
+          Command((_, block) => () => {
+            block.setTooltip(
+              translate({
+                id: 'lpp.tooltip.flow.repeatUntil',
+                default: 'Run the statements until the condition becomes true.',
+                description: 'Repeat-until tooltip.'
+              })
+            )
+            Input.Text(block, 'LABEL', 'repeat until')
+            Input.Any(block, 'CONDITION')
+            Input.Statement(block, 'SUBSTACK')
           })
         )
     )

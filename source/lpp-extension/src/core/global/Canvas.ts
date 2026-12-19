@@ -349,7 +349,10 @@ export default function (global: Record<string, LppValue>) {
           requireNumber(num(args[0]), 'x'),
           requireNumber(num(args[1]), 'y'),
           num(args[2]) ?? 2,
-          parseStyleOverride(args[3]) ?? { stroke: null }
+          // Only suppress the stroke when no style override was supplied.
+          // parseStyleOverride(undefined) yields {} (truthy), so `??` here
+          // would never fall through to the no-stroke default.
+          args[3] === undefined ? { stroke: null } : parseStyleOverride(args[3])
         )
     ],
     [

@@ -66,13 +66,14 @@ export default {
   'lpp.category.construct': 'Construction',
   'lpp.category.operator': 'Operator',
   'lpp.category.statement': 'Statement',
+  'lpp.category.flow': 'Flow',
   // Tooltip
   'lpp.tooltip.builtin.type':
     'Predefined builtin data types. Includes everything which language feature requires.',
   'lpp.tooltip.builtin.error':
     'Predefined builtin error types. Includes all errors which builtin classes throw.',
   'lpp.tooltip.builtin.utility':
-    'Predefined builtin utility types. Includes JSON, Math, and Canvas for stage drawing and costume rendering.',
+    'Predefined builtin utility types. Includes JSON, Math, Canvas for stage drawing and costume rendering, plus Mouse and Keyboard input objects.',
   'lpp.tooltip.construct.literal': 'Construct special literals in lpp.',
   'lpp.tooltip.construct.Number':
     'Construct a Number object by Scratch literal.',
@@ -106,6 +107,16 @@ export default {
     'Try capturing exceptions in specified statements. If an exception is thrown, set the specified reference to error object, then execute exception handling code.',
   'lpp.tooltip.statement.nop':
     'Does nothing. It is used to convert a Scratch reporter into a statement.',
+  // Flow
+  'lpp.label.flow.main': 'define main',
+  'lpp.tooltip.flow.main': 'Define the main function; its body runs once when the project starts.',
+  'lpp.tooltip.flow.wait': 'Wait for the given number of seconds.',
+  'lpp.tooltip.flow.repeat': 'Run the statements the given number of times.',
+  'lpp.tooltip.flow.forever': 'Run the statements forever.',
+  'lpp.tooltip.flow.if': 'Run the statements if the condition is true.',
+  'lpp.tooltip.flow.ifElse': 'Run one of the two branches by condition.',
+  'lpp.tooltip.flow.waitUntil': 'Wait until the condition becomes true.',
+  'lpp.tooltip.flow.repeatUntil': 'Run the statements until the condition becomes true.',
   'lpp.tooltip.button.close': 'Close this hint.',
   'lpp.tooltip.button.help.more': 'Show detail.',
   'lpp.tooltip.button.help.less': 'Hide detail.',

@@ -58,13 +58,14 @@ export default {
   'lpp.category.construct': '构造',
   'lpp.category.operator': '运算',
   'lpp.category.statement': '语句',
+  'lpp.category.flow': '流程',
   // 帮助
   'lpp.tooltip.builtin.type':
     '预定义的内嵌数据类型。包含了语言特性所需要的全部类。',
   'lpp.tooltip.builtin.error':
     '预定义的内嵌错误类型。包含了语言内嵌类会抛出的全部错误。',
   'lpp.tooltip.builtin.utility':
-    '预定义的实用工具类型。包含 JSON、Math，以及用于舞台绘图与造型渲染的 Canvas。',
+    '预定义的实用工具类型。包含 JSON、Math、用于舞台绘图与造型渲染的 Canvas，以及鼠标/键盘输入对象 Mouse、Keyboard。',
   'lpp.tooltip.construct.literal': '构造 lpp 中特殊的字面量。',
   'lpp.tooltip.construct.Number': '以 Scratch 字面量构造一个 Number 对象。',
   'lpp.tooltip.construct.String': '以 Scratch 字面量构造一个 String 对象。',
@@ -91,6 +92,16 @@ export default {
   'lpp.tooltip.statement.try':
     '尝试在指定的语句块中捕获错误。若有错误被抛出，将指定的变量引用赋值为错误对象，然后执行错误处理代码。',
   'lpp.tooltip.statement.nop': '无任何效果。用于将返回值积木转换为语句。',
+  /// 流程
+  'lpp.label.flow.main': '定义 main 函数',
+  'lpp.tooltip.flow.main': '定义 main 函数；项目启动时运行一次其内部语句。',
+  'lpp.tooltip.flow.wait': '等待指定的秒数。',
+  'lpp.tooltip.flow.repeat': '将内部语句运行指定的次数。',
+  'lpp.tooltip.flow.forever': '永远重复运行内部语句。',
+  'lpp.tooltip.flow.if': '当条件为真时运行内部语句。',
+  'lpp.tooltip.flow.ifElse': '根据条件在两个分支中选择一个运行。',
+  'lpp.tooltip.flow.waitUntil': '一直等待，直到条件变为真。',
+  'lpp.tooltip.flow.repeatUntil': '重复运行内部语句，直到条件变为真。',
   'lpp.tooltip.button.close': '关闭这个提示。',
   'lpp.tooltip.button.help.more': '显示详细信息。',
   'lpp.tooltip.button.help.less': '隐藏详细信息。',

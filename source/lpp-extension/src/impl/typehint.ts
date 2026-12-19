@@ -17,7 +17,6 @@ export function attachType() {
   attachType(Global.Number, 'function', ['value?'])
   attachType(Global.Boolean, 'function', ['value?'])
   attachType(Global.String, 'function', ['value?'])
-  attachType(Global.DOM, 'function', [])
   attachType(Global.Array, 'function', ['value?'])
   attachType(Global.Object, 'function', ['value?'])
   attachType(Global.Object.get('create'), 'function', ['proto'])
@@ -81,6 +80,41 @@ export function attachType() {
     ['costumes', []]
   ] as [string, string[]][]) {
     attachType(Global.Canvas.get(name), 'function', signature)
+  }
+  // Mouse
+  for (const [name, signature] of [
+    ['x', []],
+    ['y', []],
+    ['pixelX', []],
+    ['pixelY', []],
+    ['clientX', []],
+    ['clientY', []],
+    ['inside', []],
+    ['down', ['button?']],
+    ['left', []],
+    ['middle', []],
+    ['right', []],
+    ['clicked', ['button?']],
+    ['click', []],
+    ['wheel', []],
+    ['buttons', []],
+    ['reset', []]
+  ] as [string, string[]][]) {
+    attachType(Global.Mouse.get(name), 'function', signature)
+  }
+  // Keyboard
+  for (const [name, signature] of [
+    ['down', ['key']],
+    ['pressed', ['key?']],
+    ['pressedKeys', []],
+    ['downKeys', []],
+    ['last', []],
+    ['shift', []],
+    ['ctrl', []],
+    ['alt', []],
+    ['reset', []]
+  ] as [string, string[]][]) {
+    attachType(Global.Keyboard.get(name), 'function', signature)
   }
   // Math
   attachType(Global.Math.get('sin'), 'function', ['x'])

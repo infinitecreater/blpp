@@ -1,8 +1,7 @@
 /**
- * Copyright (c) 2024 鍑?.
+ * Copyright (c) 2024 凌.
  * This program is licensed under the LGPL-3.0 license.
  */
-console.log('🔥🔥🔥 BLPP v999 LOADED 🔥🔥🔥')
 import {
   BlocksConstructor,
   Blocks,
@@ -14,6 +13,7 @@ import {
 import type * as ScratchBlocks from 'blockly/core'
 import {
   asValue,
+  asBoolean,
   LppError,
   LppValue,
   LppReference,
@@ -58,6 +58,37 @@ import { setActiveTarget } from './core/canvas/stage'
 
   const vm = Scratch.vm as VM
   const runtime = vm.runtime as LppCompatibleRuntime
+  // Canvas/Mouse/Keyboard builtins read the VM from globalThis.vm. The GUI only
+  // exposes it as Scratch.vm, so publish it under the name the builtins expect.
+  ;(globalThis as unknown as { vm?: VM }).vm = vm
+
+  /** Convert a flow-block argument (an lpp value or a plain Scratch value) to a JS number. */
+  function flowNumber(value: unknown): number {
+    if (value instanceof LppValue || value instanceof LppReference) {
+      const v = asValue(value)
+      if (v instanceof LppConstant) {
+        if (typeof v.value === 'number') return v.value
+        if (typeof v.value === 'string') {
+          const n = Number(v.value)
+          return Number.isFinite(n) ? n : 0
+        }
+        if (v.value === null) return 0
+      }
+      const n = Number(v.toString())
+      return Number.isFinite(n) ? n : 0
+    }
+    const n = Number(value)
+    return Number.isFinite(n) ? n : 0
+  }
+
+  /** Convert a flow-block condition argument to a boolean. */
+  function flowBoolean(value: unknown): boolean {
+    if (value instanceof LppValue || value instanceof LppReference) {
+      return asBoolean(asValue(value))
+    }
+    return Boolean(value)
+  }
+
   const BlocklyExtension = defineExtension(
     id,
     color,
@@ -136,6 +167,28 @@ import { setActiveTarget } from './core/canvas/stage'
     util?: VM.BlockUtility
 
     constructor() {
+      // Register the lpp main hat. The VM normally collects hats from getInfo
+      // block metadata, but we also patch greenFlag below to start it, so make
+      // sure the metadata exists regardless of registration order.
+      const hats = (runtime as unknown as {
+        _hats: Record<string, { edgeActivated: boolean; restartExistingThreads: boolean }>
+      })._hats
+      if (!hats) {
+        ;(runtime as unknown as { _hats: Record<string, unknown> })._hats = {}
+      }
+      ;(runtime as unknown as {
+        _hats: Record<string, { edgeActivated: boolean; restartExistingThreads: boolean }>
+      })._hats['lpp_main'] = {
+        edgeActivated: false,
+        restartExistingThreads: true
+      }
+      const _greenFlag = runtime.greenFlag
+      runtime.greenFlag = function (this: VM.Runtime) {
+        const result = _greenFlag.call(this)
+        this.startHats('lpp_main')
+        return result
+      }
+
       const _emit = runtime.emit
       runtime.emit = (event: string, ...args: unknown[]) => {
         const blacklist = ['SAY', 'QUESTION']
@@ -706,6 +759,19 @@ import { setActiveTarget } from './core/canvas/stage'
       return obj
     }
 
+    constructLiteral(args: { value: unknown }, util: VM.BlockUtility): LppConstant {
+      this.util = util
+      setActiveTarget((util as { target?: { id?: string } }).target)
+      switch (args.value) {
+        case 'null': return new LppConstant(null)
+        case 'true': return new LppConstant(true)
+        case 'false': return new LppConstant(false)
+        case 'NaN': return new LppConstant(NaN)
+        case 'Infinity': return new LppConstant(Infinity)
+        default: throw new Error('lpp: unknown literal')
+      }
+    }
+
     constructArray(args: Record<string, unknown>, util: VM.BlockUtility): LppArray {
       try {
         const { thread } = util
@@ -987,6 +1053,82 @@ import { setActiveTarget } from './core/canvas/stage'
       } catch (e) {
         this.handleError(e)
       }
+    }
+
+    // ============ Flow control (native Scratch-style primitives) ============
+    // These blocks reuse the VM sequencer's built-in branch/loop/timer
+    // machinery (util.startBranch / stackFrame / yield). Conditions and
+    // numbers arrive as lpp values, so they are converted with flowBoolean /
+    // flowNumber. Returning nothing lets the sequencer advance normally.
+
+    main(_args: object, util: VM.BlockUtility): boolean {
+      this.util = util
+      setActiveTarget((util as { target?: { id?: string } }).target)
+      // Run the C-shaped body once. The `main` hat is terminal, so after the
+      // substack completes the thread simply ends (like a function entry).
+      util.startBranch(1, false)
+      // Scratch treats a non-edge hat's return value as its predicate and
+      // retires the thread when it is falsy. `undefined` would stop `main`
+      // before its body has a chance to run.
+      return true
+    }
+
+    wait(args: { DURATION?: unknown }, util: VM.BlockUtility): void {
+      this.util = util
+      setActiveTarget((util as { target?: { id?: string } }).target)
+      if (util.stackTimerNeedsInit()) {
+        const duration = Math.max(0, 1000 * flowNumber(args.DURATION))
+        util.startStackTimer(duration)
+        vm.runtime.requestRedraw()
+        util.yield()
+      } else if (!util.stackTimerFinished()) {
+        util.yield()
+      }
+    }
+
+    repeat(args: { TIMES?: unknown }, util: VM.BlockUtility): void {
+      this.util = util
+      setActiveTarget((util as { target?: { id?: string } }).target)
+      const times = Math.round(flowNumber(args.TIMES))
+      const frame = util.stackFrame as unknown as { loopCounter?: number }
+      if (typeof frame.loopCounter === 'undefined') {
+        frame.loopCounter = times
+      }
+      frame.loopCounter--
+      if (frame.loopCounter >= 0) {
+        util.startBranch(1, true)
+      }
+    }
+
+    forever(_args: object, util: VM.BlockUtility): void {
+      this.util = util
+      setActiveTarget((util as { target?: { id?: string } }).target)
+      util.startBranch(1, true)
+    }
+
+    if(args: { CONDITION?: unknown }, util: VM.BlockUtility): void {
+      this.util = util
+      setActiveTarget((util as { target?: { id?: string } }).target)
+      if (flowBoolean(args.CONDITION)) util.startBranch(1, false)
+    }
+
+    ifElse(args: { CONDITION?: unknown }, util: VM.BlockUtility): void {
+      this.util = util
+      setActiveTarget((util as { target?: { id?: string } }).target)
+      if (flowBoolean(args.CONDITION)) util.startBranch(1, false)
+      else util.startBranch(2, false)
+    }
+
+    waitUntil(args: { CONDITION?: unknown }, util: VM.BlockUtility): void {
+      this.util = util
+      setActiveTarget((util as { target?: { id?: string } }).target)
+      if (!flowBoolean(args.CONDITION)) util.yield()
+    }
+
+    repeatUntil(args: { CONDITION?: unknown }, util: VM.BlockUtility): void {
+      this.util = util
+      setActiveTarget((util as { target?: { id?: string } }).target)
+      if (!flowBoolean(args.CONDITION)) util.startBranch(1, true)
     }
 
     nop({ value }: { value: unknown }, util: VM.BlockUtility): unknown {

@@ -776,23 +776,26 @@ const makeToolboxXML = function (isInitialSetup, isStage = true, targetId, categ
         }
         // return `undefined`
     };
-    // lpp edition: only the flow (control) blocks plus one start hat are kept.
-    // All original Scratch categories (motion, looks, sound, sensing, operators,
-    // data and my blocks) are intentionally removed.
-    const controlXML = moveCategory('control') || control(isInitialSetup, isStage, targetId, colors.control);
-    const startXML = `
-    <category name="%{BKY_CATEGORY_EVENTS}" id="events" colour="${colors.event.primary}" secondaryColour="${colors.event.tertiary}">
-        <block type="event_whenflagclicked"/>
-    </category>`;
-
-    const everything = [
-        xmlOpen,
-        startXML, gap,
-        controlXML
-    ];
+    // lpp edition: every block — including flow control and the start hat —
+    // is provided by the lpp extension itself. All original Scratch categories
+    // (motion, looks, sound, events, control, sensing, operators, data and my
+    // blocks) are intentionally removed, so no clone blocks remain either.
+    const everything = [xmlOpen];
 
     for (const extensionCategory of categoriesXML) {
-        everything.push(gap, extensionCategory.xml);
+        everything.push(extensionCategory.xml);
+    }
+
+    // The extension category is registered asynchronously (after the GUI's
+    // Blockly promise resolves). On the very first render it may not exist
+    // yet, which would create a workspace with no categories and no toolbox.
+    // Emit a stable placeholder category with the same id as the lpp extension
+    // so the toolbox always has a category to select; it is transparently
+    // replaced once the real category arrives.
+    if (categoriesXML.length === 0) {
+        everything.push(
+            `<category name="lpp" id="lpp" colour="${colors.control ? colors.control.primary : '#808080'}" secondaryColour="${colors.control ? colors.control.tertiary : '#808080'}"></category>`
+        );
     }
 
     everything.push(xmlClose);

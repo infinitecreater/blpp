@@ -1,5 +1,4 @@
 import { LppValue, LppConstant, LppArray, LppObject } from '../type'
-import { LppDOM } from '../type/dom'
 
 /**
  * Convert Lpp object to JavaScript object.
@@ -14,7 +13,6 @@ export function toObject(value: LppValue): unknown {
    * @returns Return value.
    */
   function deserializeInternal(value: LppValue): unknown {
-    if (value instanceof LppDOM) return value.toString()
     if (value instanceof LppConstant) return value.value
     if (value instanceof LppArray) {
       const cache = map.get(value)

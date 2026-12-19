@@ -20,7 +20,7 @@ export interface BlockDescriptor {
     Blockly: BlocklyInstance,
     block: Block
   ): BlockMap | ((...args: never[]) => unknown)
-  type: 'command' | 'reporter'
+  type: 'command' | 'reporter' | 'hat'
 }
 /**
  * Insertable block.
@@ -129,12 +129,23 @@ export class Category {
         text: this.lazyLabel()
       }
     ].concat(
-      Array.from(this.block.entries()).map(([opcode, value]) => ({
-        blockType: value.type,
-        opcode,
-        text: '',
-        arguments: {}
-      }))
+      Array.from(this.block.entries()).map(([opcode, value]) =>
+        value.type === 'hat'
+          ? {
+              blockType: 'hat',
+              opcode,
+              text: '',
+              arguments: {},
+              isEdgeActivated: false,
+              shouldRestartExistingThreads: true
+            }
+          : {
+              blockType: value.type,
+              opcode,
+              text: '',
+              arguments: {}
+            }
+      )
     ) as Scratch.Block[]
   }
   /**

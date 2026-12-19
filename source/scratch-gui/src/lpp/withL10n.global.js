@@ -64,10 +64,11 @@
     "lpp.category.construct": "Construction",
     "lpp.category.operator": "Operator",
     "lpp.category.statement": "Statement",
+    "lpp.category.flow": "Flow",
     // Tooltip
     "lpp.tooltip.builtin.type": "Predefined builtin data types. Includes everything which language feature requires.",
     "lpp.tooltip.builtin.error": "Predefined builtin error types. Includes all errors which builtin classes throw.",
-    "lpp.tooltip.builtin.utility": "Predefined builtin utility types. Includes JSON, Math, and Canvas for stage drawing and costume rendering.",
+    "lpp.tooltip.builtin.utility": "Predefined builtin utility types. Includes JSON, Math, Canvas for stage drawing and costume rendering, plus Mouse and Keyboard input objects.",
     "lpp.tooltip.construct.literal": "Construct special literals in lpp.",
     "lpp.tooltip.construct.Number": "Construct a Number object by Scratch literal.",
     "lpp.tooltip.construct.String": "Construct a String object by Scratch literal.",
@@ -87,6 +88,16 @@
     "lpp.tooltip.statement.scope": "Create a lpp scope and execute the code in it.",
     "lpp.tooltip.statement.try": "Try capturing exceptions in specified statements. If an exception is thrown, set the specified reference to error object, then execute exception handling code.",
     "lpp.tooltip.statement.nop": "Does nothing. It is used to convert a Scratch reporter into a statement.",
+    // Flow
+    "lpp.label.flow.main": "define main",
+    "lpp.tooltip.flow.main": "Define the main function; its body runs once when the project starts.",
+    "lpp.tooltip.flow.wait": "Wait for the given number of seconds.",
+    "lpp.tooltip.flow.repeat": "Run the statements the given number of times.",
+    "lpp.tooltip.flow.forever": "Run the statements forever.",
+    "lpp.tooltip.flow.if": "Run the statements if the condition is true.",
+    "lpp.tooltip.flow.ifElse": "Run one of the two branches by condition.",
+    "lpp.tooltip.flow.waitUntil": "Wait until the condition becomes true.",
+    "lpp.tooltip.flow.repeatUntil": "Run the statements until the condition becomes true.",
     "lpp.tooltip.button.close": "Close this hint.",
     "lpp.tooltip.button.help.more": "Show detail.",
     "lpp.tooltip.button.help.less": "Hide detail.",
@@ -154,10 +165,11 @@
     "lpp.category.construct": "\u6784\u9020",
     "lpp.category.operator": "\u8FD0\u7B97",
     "lpp.category.statement": "\u8BED\u53E5",
+    "lpp.category.flow": "\u6D41\u7A0B",
     // 帮助
     "lpp.tooltip.builtin.type": "\u9884\u5B9A\u4E49\u7684\u5185\u5D4C\u6570\u636E\u7C7B\u578B\u3002\u5305\u542B\u4E86\u8BED\u8A00\u7279\u6027\u6240\u9700\u8981\u7684\u5168\u90E8\u7C7B\u3002",
     "lpp.tooltip.builtin.error": "\u9884\u5B9A\u4E49\u7684\u5185\u5D4C\u9519\u8BEF\u7C7B\u578B\u3002\u5305\u542B\u4E86\u8BED\u8A00\u5185\u5D4C\u7C7B\u4F1A\u629B\u51FA\u7684\u5168\u90E8\u9519\u8BEF\u3002",
-    "lpp.tooltip.builtin.utility": "\u9884\u5B9A\u4E49\u7684\u5B9E\u7528\u5DE5\u5177\u7C7B\u578B\u3002\u5305\u542B JSON\u3001Math\uFF0C\u4EE5\u53CA\u7528\u4E8E\u821E\u53F0\u7ED8\u56FE\u4E0E\u9020\u578B\u6E32\u67D3\u7684 Canvas\u3002",
+    "lpp.tooltip.builtin.utility": "\u9884\u5B9A\u4E49\u7684\u5B9E\u7528\u5DE5\u5177\u7C7B\u578B\u3002\u5305\u542B JSON\u3001Math\u3001\u7528\u4E8E\u821E\u53F0\u7ED8\u56FE\u4E0E\u9020\u578B\u6E32\u67D3\u7684 Canvas\uFF0C\u4EE5\u53CA\u9F20\u6807/\u952E\u76D8\u8F93\u5165\u5BF9\u8C61 Mouse\u3001Keyboard\u3002",
     "lpp.tooltip.construct.literal": "\u6784\u9020 lpp \u4E2D\u7279\u6B8A\u7684\u5B57\u9762\u91CF\u3002",
     "lpp.tooltip.construct.Number": "\u4EE5 Scratch \u5B57\u9762\u91CF\u6784\u9020\u4E00\u4E2A Number \u5BF9\u8C61\u3002",
     "lpp.tooltip.construct.String": "\u4EE5 Scratch \u5B57\u9762\u91CF\u6784\u9020\u4E00\u4E2A String \u5BF9\u8C61\u3002",
@@ -177,6 +189,16 @@
     "lpp.tooltip.statement.scope": "\u65B0\u5EFA lpp \u4F5C\u7528\u57DF\uFF0C\u5E76\u5728\u4F5C\u7528\u57DF\u5185\u6267\u884C\u4EE3\u7801\u3002",
     "lpp.tooltip.statement.try": "\u5C1D\u8BD5\u5728\u6307\u5B9A\u7684\u8BED\u53E5\u5757\u4E2D\u6355\u83B7\u9519\u8BEF\u3002\u82E5\u6709\u9519\u8BEF\u88AB\u629B\u51FA\uFF0C\u5C06\u6307\u5B9A\u7684\u53D8\u91CF\u5F15\u7528\u8D4B\u503C\u4E3A\u9519\u8BEF\u5BF9\u8C61\uFF0C\u7136\u540E\u6267\u884C\u9519\u8BEF\u5904\u7406\u4EE3\u7801\u3002",
     "lpp.tooltip.statement.nop": "\u65E0\u4EFB\u4F55\u6548\u679C\u3002\u7528\u4E8E\u5C06\u8FD4\u56DE\u503C\u79EF\u6728\u8F6C\u6362\u4E3A\u8BED\u53E5\u3002",
+    /// 流程
+    "lpp.label.flow.main": "\u5B9A\u4E49 main \u51FD\u6570",
+    "lpp.tooltip.flow.main": "\u5B9A\u4E49 main \u51FD\u6570\uFF1B\u9879\u76EE\u542F\u52A8\u65F6\u8FD0\u884C\u4E00\u6B21\u5176\u5185\u90E8\u8BED\u53E5\u3002",
+    "lpp.tooltip.flow.wait": "\u7B49\u5F85\u6307\u5B9A\u7684\u79D2\u6570\u3002",
+    "lpp.tooltip.flow.repeat": "\u5C06\u5185\u90E8\u8BED\u53E5\u8FD0\u884C\u6307\u5B9A\u7684\u6B21\u6570\u3002",
+    "lpp.tooltip.flow.forever": "\u6C38\u8FDC\u91CD\u590D\u8FD0\u884C\u5185\u90E8\u8BED\u53E5\u3002",
+    "lpp.tooltip.flow.if": "\u5F53\u6761\u4EF6\u4E3A\u771F\u65F6\u8FD0\u884C\u5185\u90E8\u8BED\u53E5\u3002",
+    "lpp.tooltip.flow.ifElse": "\u6839\u636E\u6761\u4EF6\u5728\u4E24\u4E2A\u5206\u652F\u4E2D\u9009\u62E9\u4E00\u4E2A\u8FD0\u884C\u3002",
+    "lpp.tooltip.flow.waitUntil": "\u4E00\u76F4\u7B49\u5F85\uFF0C\u76F4\u5230\u6761\u4EF6\u53D8\u4E3A\u771F\u3002",
+    "lpp.tooltip.flow.repeatUntil": "\u91CD\u590D\u8FD0\u884C\u5185\u90E8\u8BED\u53E5\uFF0C\u76F4\u5230\u6761\u4EF6\u53D8\u4E3A\u771F\u3002",
     "lpp.tooltip.button.close": "\u5173\u95ED\u8FD9\u4E2A\u63D0\u793A\u3002",
     "lpp.tooltip.button.help.more": "\u663E\u793A\u8BE6\u7EC6\u4FE1\u606F\u3002",
     "lpp.tooltip.button.help.less": "\u9690\u85CF\u8BE6\u7EC6\u4FE1\u606F\u3002",
@@ -206,7 +228,6 @@
     LppClosure: () => LppClosure,
     LppConstant: () => LppConstant,
     LppContext: () => LppContext,
-    LppDOM: () => LppDOM,
     LppError: () => LppError,
     LppException: () => LppException,
     LppFunction: () => LppFunction,
@@ -1455,190 +1476,6 @@
     }
   };
 
-  // src/core/type/dom.ts
-  var LppDOM = class _LppDOM extends LppObject {
-    static READABLE = [
-      "canvas",
-      "width",
-      "height",
-      "id",
-      "className",
-      "tagName",
-      "textContent",
-      "style",
-      "parent"
-    ];
-    /** 真实 DOM 元素 */
-    element;
-    getCanvasEl() {
-      return globalThis.vm?.runtime?.renderer?.canvas ?? null;
-    }
-    syncMap(map) {
-      const el = this.element;
-      if (!el) return;
-      map.set("id", new LppConstant(el.id));
-      map.set("className", new LppConstant(el.className));
-      map.set("tagName", new LppConstant(el.tagName.toLowerCase()));
-      map.set("textContent", new LppConstant(el.textContent ?? ""));
-      if (el instanceof HTMLCanvasElement) {
-        map.set("width", new LppConstant(el.width));
-        map.set("height", new LppConstant(el.height));
-      }
-    }
-    get(key) {
-      const el = this.element;
-      switch (key) {
-        case "constructor":
-          return global_default.DOM;
-        case "canvas": {
-          const c = el instanceof HTMLCanvasElement ? el : this.getCanvasEl();
-          return c ? new LppConstant(c) : new LppConstant(null);
-        }
-        case "width":
-          return new LppReference(this, "width", new LppConstant(el instanceof HTMLCanvasElement ? el.width : 0));
-        case "height":
-          return new LppReference(this, "height", new LppConstant(el instanceof HTMLCanvasElement ? el.height : 0));
-        case "id":
-          return new LppReference(this, "id", new LppConstant(el.id));
-        case "className":
-          return new LppReference(this, "className", new LppConstant(el.className));
-        case "tagName":
-          return new LppConstant(el.tagName.toLowerCase());
-        case "textContent":
-          return new LppReference(this, "textContent", new LppConstant(el.textContent ?? ""));
-        case "style":
-          return new LppReference(this, "style", new LppConstant(el.style));
-        case "parent": {
-          const p = el.parentElement;
-          return p ? new LppReference(this, "parent", _LppDOM.fromElement(p)) : new LppConstant(null);
-        }
-        default:
-          return super.get(key);
-      }
-    }
-    set(key, value) {
-      const el = this.element;
-      switch (key) {
-        case "width":
-        case "height": {
-          if (!(value instanceof LppConstant) || typeof value.value !== "number")
-            throw new LppError("invalidArgument");
-          if (el instanceof HTMLCanvasElement) {
-            el[key] = value.value;
-            globalThis.vm?.runtime?.renderer?.resize?.();
-          } else {
-            el.style[key] = `${value.value}px`;
-          }
-          return new LppReference(this, key, value);
-        }
-        case "id":
-          if (!(value instanceof LppConstant) || typeof value.value !== "string")
-            throw new LppError("invalidArgument");
-          el.id = value.value;
-          return new LppReference(this, key, value);
-        case "className":
-          if (!(value instanceof LppConstant) || typeof value.value !== "string")
-            throw new LppError("invalidArgument");
-          el.className = value.value;
-          return new LppReference(this, key, value);
-        case "textContent":
-          if (!(value instanceof LppConstant)) throw new LppError("invalidArgument");
-          el.textContent = String(value.value ?? "");
-          return new LppReference(this, key, value);
-        case "style": {
-          if (!(value instanceof LppObject)) throw new LppError("invalidArgument");
-          for (const [k, v] of value.value.entries()) {
-            if (v instanceof LppConstant) {
-              const val = v.value;
-              if (typeof val === "string" || typeof val === "number") {
-                const str2 = typeof val === "number" ? `${val}px` : val;
-                if (k.includes("-")) el.style.setProperty(k, str2);
-                else el.style[k] = str2;
-              }
-            }
-          }
-          return new LppReference(this, key, value);
-        }
-        default:
-          throw new LppError("assignOfConstant");
-      }
-    }
-    appendChild(child) {
-      this.element.appendChild(child.element);
-    }
-    appendToStage() {
-      const canvas = this.getCanvasEl();
-      if (canvas?.parentElement) {
-        canvas.parentElement.appendChild(this.element);
-      } else {
-        document.body.appendChild(this.element);
-      }
-    }
-    has(key) {
-      if (_LppDOM.READABLE.includes(key)) return true;
-      return super.has(key);
-    }
-    instanceof(fn) {
-      return fn === global_default.DOM;
-    }
-    toString() {
-      return `<LppDOM ${this.element?.tagName?.toLowerCase() ?? "?"}>`;
-    }
-    calc(op, rhs) {
-      if (rhs) {
-        switch (op) {
-          case "=":
-            throw new LppError("assignOfConstant");
-          case "==":
-            return new LppConstant(equal(this, rhs));
-          case "!=":
-            return new LppConstant(!equal(this, rhs));
-          case ">":
-          case "<":
-          case ">=":
-          case "<=":
-            return new LppConstant(compare(this, op, rhs));
-          case "&&":
-          case "||": {
-            const left = asBoolean(this);
-            const right = asBoolean(rhs);
-            return new LppConstant(op === "&&" ? left && right : left || right);
-          }
-          default:
-            return new LppConstant(NaN);
-        }
-      }
-      switch (op) {
-        case "!":
-          return new LppConstant(!asBoolean(this));
-        default:
-          return new LppConstant(NaN);
-      }
-    }
-    static fromElement(el) {
-      return new _LppDOM(el);
-    }
-    static createElement(tag) {
-      return _LppDOM.fromElement(document.createElement(tag));
-    }
-    constructor(element) {
-      super(/* @__PURE__ */ new Map(), global_default.DOM);
-      if (!element) {
-        const canvas = globalThis.vm?.runtime?.renderer?.canvas;
-        element = canvas ?? document.createElement("div");
-      }
-      this.element = element;
-      const rawMap = this.value;
-      Object.defineProperty(this, "value", {
-        configurable: true,
-        get: () => {
-          this.syncMap(rawMap);
-          return rawMap;
-        }
-      });
-    }
-  };
-
   // src/core/context.ts
   var LppReturn = class {
     /**
@@ -2348,7 +2185,6 @@
   function toObject(value) {
     const map = /* @__PURE__ */ new WeakMap();
     function deserializeInternal(value2) {
-      if (value2 instanceof LppDOM) return value2.toString();
       if (value2 instanceof LppConstant) return value2.value;
       if (value2 instanceof LppArray) {
         const cache = map.get(value2);
@@ -2629,14 +2465,6 @@
     );
   }
 
-  // src/core/global/DOM.ts
-  function DOM_default(global2) {
-    global2.DOM = LppFunction.native(
-      (_ctx) => new LppReturn(new LppDOM()),
-      new LppObject(/* @__PURE__ */ new Map(), void 0)
-    );
-  }
-
   // src/core/canvas/stage.ts
   var DEFAULT_STYLE = {
     fill: "#ffffff",
@@ -2695,11 +2523,11 @@
     const parent = overlayCanvas.parentElement;
     if (parent && parent !== stage) {
       const parentRect = parent.getBoundingClientRect();
-      const stageRect = stage.getBoundingClientRect();
-      overlayCanvas.style.left = `${stageRect.left - parentRect.left}px`;
-      overlayCanvas.style.top = `${stageRect.top - parentRect.top}px`;
-      overlayCanvas.style.width = `${stageRect.width}px`;
-      overlayCanvas.style.height = `${stageRect.height}px`;
+      const stageRect2 = stage.getBoundingClientRect();
+      overlayCanvas.style.left = `${stageRect2.left - parentRect.left}px`;
+      overlayCanvas.style.top = `${stageRect2.top - parentRect.top}px`;
+      overlayCanvas.style.width = `${stageRect2.width}px`;
+      overlayCanvas.style.height = `${stageRect2.height}px`;
     }
     const w = stage.width || 480;
     const h = stage.height || 360;
@@ -3389,7 +3217,10 @@
           requireNumber(num(args[0]), "x"),
           requireNumber(num(args[1]), "y"),
           num(args[2]) ?? 2,
-          parseStyleOverride(args[3]) ?? { stroke: null }
+          // Only suppress the stroke when no style override was supplied.
+          // parseStyleOverride(undefined) yields {} (truthy), so `??` here
+          // would never fall through to the no-stroke default.
+          args[3] === void 0 ? { stroke: null } : parseStyleOverride(args[3])
         )
       ],
       [
@@ -3455,14 +3286,409 @@
     global2.Canvas = canvas;
   }
 
+  // src/core/input/tracker.ts
+  var mouseState = null;
+  var keyboardState = null;
+  var installed = false;
+  function stageRect() {
+    const canvas = globalThis.vm?.runtime?.renderer?.canvas;
+    if (!canvas || typeof canvas.getBoundingClientRect !== "function") return null;
+    return canvas.getBoundingClientRect();
+  }
+  function computePosition(clientX, clientY, m) {
+    m.clientX = clientX;
+    m.clientY = clientY;
+    const rect = stageRect();
+    if (!rect || rect.width === 0 || rect.height === 0) {
+      m.pixelX = clientX;
+      m.pixelY = clientY;
+      m.stageX = clientX - 240;
+      m.stageY = 180 - clientY;
+      m.inside = false;
+      return;
+    }
+    const px = clientX - rect.left;
+    const py = clientY - rect.top;
+    m.pixelX = px / rect.width * rect.width;
+    m.pixelY = py / rect.height * rect.height;
+    m.inside = px >= 0 && py >= 0 && px <= rect.width && py <= rect.height;
+    m.stageX = px / rect.width * 480 - 240;
+    m.stageY = 180 - py / rect.height * 360;
+  }
+  function ensureMouse() {
+    if (!mouseState) {
+      mouseState = {
+        clientX: 0,
+        clientY: 0,
+        stageX: 0,
+        stageY: 0,
+        pixelX: 0,
+        pixelY: 0,
+        inside: false,
+        buttons: /* @__PURE__ */ new Set(),
+        clickQueue: [],
+        wheelDelta: 0
+      };
+    }
+    return mouseState;
+  }
+  function ensureKeyboard() {
+    if (!keyboardState) {
+      keyboardState = { down: /* @__PURE__ */ new Set(), pressedQueue: [], lastKey: null };
+    }
+    return keyboardState;
+  }
+  var KEY_ALIASES = {
+    " ": "space",
+    spacebar: "space",
+    esc: "escape",
+    escape: "escape",
+    del: "delete",
+    backspace: "backspace",
+    enter: "enter",
+    tab: "tab",
+    shift: "shift",
+    control: "control",
+    ctrl: "control",
+    alt: "alt",
+    meta: "meta",
+    command: "meta",
+    arrowup: "arrowup",
+    arrowdown: "arrowdown",
+    arrowleft: "arrowleft",
+    arrowright: "arrowright",
+    pageup: "pageup",
+    pagedown: "pagedown",
+    home: "home",
+    end: "end",
+    insert: "insert",
+    capslock: "capslock",
+    numlock: "numlock",
+    scrolllock: "scrolllock"
+  };
+  function normalizeKey(key) {
+    if (key === "") return "";
+    const lower = key.toLowerCase();
+    return KEY_ALIASES[lower] ?? lower;
+  }
+  function buttonFromEvent(e) {
+    if (e.button === 1) return "middle";
+    if (e.button === 2) return "right";
+    return "left";
+  }
+  function updateMouse(clientX, clientY) {
+    computePosition(clientX, clientY, ensureMouse());
+  }
+  function install() {
+    if (installed) return;
+    if (typeof window === "undefined" || typeof document === "undefined") return;
+    installed = true;
+    window.addEventListener("mousemove", (e) => updateMouse(e.clientX, e.clientY), true);
+    window.addEventListener(
+      "mousedown",
+      (e) => {
+        updateMouse(e.clientX, e.clientY);
+        ensureMouse().buttons.add(buttonFromEvent(e));
+      },
+      true
+    );
+    window.addEventListener(
+      "mouseup",
+      (e) => {
+        updateMouse(e.clientX, e.clientY);
+        ensureMouse().buttons.delete(buttonFromEvent(e));
+      },
+      true
+    );
+    window.addEventListener(
+      "click",
+      (e) => {
+        updateMouse(e.clientX, e.clientY);
+        ensureMouse().clickQueue.push(buttonFromEvent(e));
+      },
+      true
+    );
+    window.addEventListener(
+      "wheel",
+      (e) => {
+        ensureMouse().wheelDelta += Number(e.deltaY) || 0;
+      },
+      { capture: true, passive: true }
+    );
+    window.addEventListener("blur", () => reset(), true);
+    document.addEventListener(
+      "contextmenu",
+      () => ensureMouse().buttons.delete("right"),
+      true
+    );
+    window.addEventListener(
+      "keydown",
+      (e) => {
+        const k = ensureKeyboard();
+        const name = normalizeKey(e.key || "");
+        if (!k.down.has(name)) k.pressedQueue.push(name);
+        k.down.add(name);
+        k.lastKey = name;
+      },
+      true
+    );
+    window.addEventListener(
+      "keyup",
+      (e) => {
+        ensureKeyboard().down.delete(normalizeKey(e.key || ""));
+      },
+      true
+    );
+  }
+  function getMouse() {
+    install();
+    return ensureMouse();
+  }
+  function getKeyboard() {
+    install();
+    return ensureKeyboard();
+  }
+  function reset() {
+    if (mouseState) {
+      mouseState.buttons.clear();
+      mouseState.clickQueue.length = 0;
+      mouseState.wheelDelta = 0;
+    }
+    if (keyboardState) {
+      keyboardState.down.clear();
+      keyboardState.pressedQueue.length = 0;
+      keyboardState.lastKey = null;
+    }
+  }
+  function mouseButtonDown(button) {
+    return getMouse().buttons.has(button);
+  }
+  function consumeClick(button) {
+    const m = getMouse();
+    if (!m.clickQueue.length) return false;
+    if (button === void 0) {
+      m.clickQueue.length = 0;
+      return true;
+    }
+    const idx = m.clickQueue.indexOf(button);
+    if (idx === -1) return false;
+    m.clickQueue.splice(idx, 1);
+    return true;
+  }
+  function consumeWheel() {
+    const m = getMouse();
+    const value = m.wheelDelta;
+    m.wheelDelta = 0;
+    return value;
+  }
+  function keyDown(key) {
+    return getKeyboard().down.has(normalizeKey(key));
+  }
+  function consumePress(key) {
+    const k = getKeyboard();
+    if (!k.pressedQueue.length) return key === void 0 ? null : false;
+    if (key === void 0) {
+      return k.pressedQueue.shift() ?? null;
+    }
+    const name = normalizeKey(key);
+    const idx = k.pressedQueue.indexOf(name);
+    if (idx === -1) return false;
+    k.pressedQueue.splice(idx, 1);
+    return true;
+  }
+  function pressedKeys() {
+    return [...getKeyboard().pressedQueue];
+  }
+  function downKeys() {
+    return [...getKeyboard().down];
+  }
+  function lastKey() {
+    return getKeyboard().lastKey;
+  }
+
+  // src/core/global/Mouse.ts
+  function toLpp2(value) {
+    if (value instanceof LppValue) return value;
+    if (value === null || value === void 0 || typeof value === "string" || typeof value === "number" || typeof value === "boolean") {
+      return new LppConstant(value ?? null);
+    }
+    return new LppArray(
+      Array.isArray(value) ? value.map((v) => toLpp2(v)) : [toLpp2(value)]
+    );
+  }
+  function str2(value) {
+    return value instanceof LppConstant && typeof value.value === "string" ? value.value : void 0;
+  }
+  function buttonArg(value) {
+    const lower = str2(value)?.toLowerCase();
+    if (lower === "left" || lower === "middle" || lower === "right") return lower;
+    return void 0;
+  }
+  function Mouse_default(global2) {
+    const native = (fn) => LppFunction.native(
+      ({ args }) => async(function* () {
+        try {
+          const result = fn(args);
+          if (isPromise(result)) {
+            const settled = yield result.then(
+              (value) => ({ ok: true, value }),
+              (err) => ({ ok: false, err })
+            );
+            if (!settled.ok) {
+              const message = settled.err instanceof Error ? settled.err.message : String(settled.err);
+              return raise(
+                yield global2.Error.construct([
+                  new LppConstant(message)
+                ])
+              );
+            }
+            return new LppReturn(toLpp2(settled.value));
+          }
+          return new LppReturn(toLpp2(result));
+        } catch (e) {
+          const message = e instanceof Error ? e.message : String(e);
+          return raise(
+            yield global2.Error.construct([
+              new LppConstant(message)
+            ])
+          );
+        }
+      })
+    );
+    const methods = [
+      ["x", () => getMouse().stageX],
+      ["y", () => getMouse().stageY],
+      ["pixelX", () => getMouse().pixelX],
+      ["pixelY", () => getMouse().pixelY],
+      ["clientX", () => getMouse().clientX],
+      ["clientY", () => getMouse().clientY],
+      ["inside", () => getMouse().inside],
+      [
+        "down",
+        (args) => {
+          const button = buttonArg(args[0]) ?? "left";
+          return mouseButtonDown(button);
+        }
+      ],
+      ["left", () => mouseButtonDown("left")],
+      ["middle", () => mouseButtonDown("middle")],
+      ["right", () => mouseButtonDown("right")],
+      [
+        "clicked",
+        (args) => consumeClick(args.length ? buttonArg(args[0]) : void 0)
+      ],
+      ["click", () => consumeClick()],
+      ["wheel", () => consumeWheel()],
+      ["buttons", () => [...getMouse().buttons]],
+      ["reset", () => {
+        reset();
+        return true;
+      }]
+    ];
+    global2.Mouse = new LppObject(
+      new Map(
+        methods.map(([name, fn]) => [name, native(fn)])
+      )
+    );
+  }
+
+  // src/core/global/Keyboard.ts
+  function toLpp3(value) {
+    if (value instanceof LppValue) return value;
+    if (value === null || value === void 0 || typeof value === "string" || typeof value === "number" || typeof value === "boolean") {
+      return new LppConstant(value ?? null);
+    }
+    return new LppArray(
+      Array.isArray(value) ? value.map((v) => toLpp3(v)) : [toLpp3(value)]
+    );
+  }
+  function str3(value) {
+    return value instanceof LppConstant && typeof value.value === "string" ? value.value : void 0;
+  }
+  function keyArg(value) {
+    const raw = str3(value);
+    return raw === void 0 ? void 0 : normalizeKey(raw);
+  }
+  function Keyboard_default(global2) {
+    const native = (fn) => LppFunction.native(
+      ({ args }) => async(function* () {
+        try {
+          const result = fn(args);
+          if (isPromise(result)) {
+            const settled = yield result.then(
+              (value) => ({ ok: true, value }),
+              (err) => ({ ok: false, err })
+            );
+            if (!settled.ok) {
+              const message = settled.err instanceof Error ? settled.err.message : String(settled.err);
+              return raise(
+                yield global2.Error.construct([
+                  new LppConstant(message)
+                ])
+              );
+            }
+            return new LppReturn(toLpp3(settled.value));
+          }
+          return new LppReturn(toLpp3(result));
+        } catch (e) {
+          const message = e instanceof Error ? e.message : String(e);
+          return raise(
+            yield global2.Error.construct([
+              new LppConstant(message)
+            ])
+          );
+        }
+      })
+    );
+    const methods = [
+      [
+        "down",
+        (args) => {
+          const key = keyArg(args[0]);
+          if (!key) throw new Error("Keyboard: down(key) requires a key name");
+          return keyDown(key);
+        }
+      ],
+      [
+        "pressed",
+        (args) => args.length ? consumePress(keyArg(args[0])) : consumePress()
+      ],
+      ["pressedKeys", () => pressedKeys()],
+      ["downKeys", () => downKeys()],
+      ["last", () => lastKey()],
+      [
+        "shift",
+        () => keyDown("shift") || keyDown("shiftleft") || keyDown("shiftright")
+      ],
+      [
+        "ctrl",
+        () => keyDown("control") || keyDown("controlleft") || keyDown("controlright")
+      ],
+      [
+        "alt",
+        () => keyDown("alt") || keyDown("altleft") || keyDown("altright")
+      ],
+      ["reset", () => {
+        reset();
+        return true;
+      }]
+    ];
+    global2.Keyboard = new LppObject(
+      new Map(
+        methods.map(([name, fn]) => [name, native(fn)])
+      )
+    );
+  }
+
   // src/core/global/index.ts
   var global = {};
   type_default(global);
   error_default(global);
   JSON_default(global);
   Math_default(global);
-  DOM_default(global);
   Canvas_default(global);
+  Mouse_default(global);
+  Keyboard_default(global);
   var global_default = global;
 
   // src/core/index.ts
@@ -4616,12 +4842,21 @@
           text: this.lazyLabel()
         }
       ].concat(
-        Array.from(this.block.entries()).map(([opcode, value]) => ({
-          blockType: value.type,
-          opcode,
-          text: "",
-          arguments: {}
-        }))
+        Array.from(this.block.entries()).map(
+          ([opcode, value]) => value.type === "hat" ? {
+            blockType: "hat",
+            opcode,
+            text: "",
+            arguments: {},
+            isEdgeActivated: false,
+            shouldRestartExistingThreads: true
+          } : {
+            blockType: value.type,
+            opcode,
+            text: "",
+            arguments: {}
+          }
+        )
       );
     }
   };
@@ -4718,6 +4953,31 @@
         return map;
       },
       type: "command"
+    };
+  }
+  function Hat(fn, isTerminal = false) {
+    const prepatch = (Blockly, block) => {
+      block.setNextStatement(!isTerminal);
+      block.setOutputShape(Blockly.OUTPUT_SHAPE_SQUARE);
+    };
+    return {
+      init(Blockly, block) {
+        const map = fn(Blockly, block);
+        if (typeof map === "function") {
+          return (...args) => {
+            prepatch(Blockly, block);
+            return map(...args);
+          };
+        } else if (map.init) {
+          const _init = map.init;
+          map.init = (...args) => {
+            prepatch(Blockly, block);
+            return _init(...args);
+          };
+        }
+        return map;
+      },
+      type: "hat"
     };
   }
   var Reporter;
@@ -4974,8 +5234,7 @@
               ["Array", "Array"],
               ["Object", "Object"],
               ["Function", "Function"],
-              ["Promise", "Promise"],
-              ["DOM", "DOM"]
+              ["Promise", "Promise"]
             ]),
             "value"
           );
@@ -5013,7 +5272,9 @@
             new Blockly.FieldDropdown([
               ["JSON", "JSON"],
               ["Math", "Math"],
-              ["Canvas", "Canvas"]
+              ["Canvas", "Canvas"],
+              ["Mouse", "Mouse"],
+              ["Keyboard", "Keyboard"]
             ]),
             "value"
           );
@@ -5664,6 +5925,128 @@
           input_exports.Any(block, "value");
         })
       )
+    ).register(
+      new Category(
+        () => `\u{1F501} ${translate({ id: "lpp.category.flow", default: "Flow", description: "Flow control category." })}`
+      ).register(
+        "main",
+        Hat((_, block) => () => {
+          block.setTooltip(
+            translate({
+              id: "lpp.tooltip.flow.main",
+              default: "Define the main function; its body runs when the project starts.",
+              description: "Main hat tooltip."
+            })
+          );
+          input_exports.Text(
+            block,
+            "LABEL",
+            translate({
+              id: "lpp.label.flow.main",
+              default: "define main",
+              description: "Main function label."
+            })
+          );
+          input_exports.Statement(block, "SUBSTACK");
+        }, true)
+      ).register(
+        "wait",
+        Command((_, block) => () => {
+          block.setTooltip(
+            translate({
+              id: "lpp.tooltip.flow.wait",
+              default: "Wait for the given number of seconds.",
+              description: "Wait tooltip."
+            })
+          );
+          input_exports.Text(block, "LABEL", "wait");
+          input_exports.Any(block, "DURATION");
+        })
+      ).register(
+        "repeat",
+        Command((_, block) => () => {
+          block.setTooltip(
+            translate({
+              id: "lpp.tooltip.flow.repeat",
+              default: "Run the statements the given number of times.",
+              description: "Repeat tooltip."
+            })
+          );
+          input_exports.Text(block, "LABEL", "repeat");
+          input_exports.Any(block, "TIMES");
+          input_exports.Statement(block, "SUBSTACK");
+        })
+      ).register(
+        "forever",
+        Command((_, block) => () => {
+          block.setTooltip(
+            translate({
+              id: "lpp.tooltip.flow.forever",
+              default: "Run the statements forever.",
+              description: "Forever tooltip."
+            })
+          );
+          input_exports.Text(block, "LABEL", "forever");
+          input_exports.Statement(block, "SUBSTACK");
+        })
+      ).register(
+        "if",
+        Command((_, block) => () => {
+          block.setTooltip(
+            translate({
+              id: "lpp.tooltip.flow.if",
+              default: "Run the statements if the condition is true.",
+              description: "If tooltip."
+            })
+          );
+          input_exports.Text(block, "LABEL", "if");
+          input_exports.Any(block, "CONDITION");
+          input_exports.Statement(block, "SUBSTACK");
+        })
+      ).register(
+        "ifElse",
+        Command((_, block) => () => {
+          block.setTooltip(
+            translate({
+              id: "lpp.tooltip.flow.ifElse",
+              default: "Run one of the two statement branches by condition.",
+              description: "If-else tooltip."
+            })
+          );
+          input_exports.Text(block, "LABEL", "if");
+          input_exports.Any(block, "CONDITION");
+          input_exports.Text(block, "ELSE", "else");
+          input_exports.Statement(block, "SUBSTACK");
+          input_exports.Statement(block, "SUBSTACK_2");
+        })
+      ).register(
+        "waitUntil",
+        Command((_, block) => () => {
+          block.setTooltip(
+            translate({
+              id: "lpp.tooltip.flow.waitUntil",
+              default: "Wait until the condition becomes true.",
+              description: "Wait-until tooltip."
+            })
+          );
+          input_exports.Text(block, "LABEL", "wait until");
+          input_exports.Any(block, "CONDITION");
+        })
+      ).register(
+        "repeatUntil",
+        Command((_, block) => () => {
+          block.setTooltip(
+            translate({
+              id: "lpp.tooltip.flow.repeatUntil",
+              default: "Run the statements until the condition becomes true.",
+              description: "Repeat-until tooltip."
+            })
+          );
+          input_exports.Text(block, "LABEL", "repeat until");
+          input_exports.Any(block, "CONDITION");
+          input_exports.Statement(block, "SUBSTACK");
+        })
+      )
     );
   }
 
@@ -5676,7 +6059,6 @@
     attachType2(Global.Number, "function", ["value?"]);
     attachType2(Global.Boolean, "function", ["value?"]);
     attachType2(Global.String, "function", ["value?"]);
-    attachType2(Global.DOM, "function", []);
     attachType2(Global.Array, "function", ["value?"]);
     attachType2(Global.Object, "function", ["value?"]);
     attachType2(Global.Object.get("create"), "function", ["proto"]);
@@ -5737,6 +6119,39 @@
       ["costumes", []]
     ]) {
       attachType2(Global.Canvas.get(name), "function", signature);
+    }
+    for (const [name, signature] of [
+      ["x", []],
+      ["y", []],
+      ["pixelX", []],
+      ["pixelY", []],
+      ["clientX", []],
+      ["clientY", []],
+      ["inside", []],
+      ["down", ["button?"]],
+      ["left", []],
+      ["middle", []],
+      ["right", []],
+      ["clicked", ["button?"]],
+      ["click", []],
+      ["wheel", []],
+      ["buttons", []],
+      ["reset", []]
+    ]) {
+      attachType2(Global.Mouse.get(name), "function", signature);
+    }
+    for (const [name, signature] of [
+      ["down", ["key"]],
+      ["pressed", ["key?"]],
+      ["pressedKeys", []],
+      ["downKeys", []],
+      ["last", []],
+      ["shift", []],
+      ["ctrl", []],
+      ["alt", []],
+      ["reset", []]
+    ]) {
+      attachType2(Global.Keyboard.get(name), "function", signature);
     }
     attachType2(Global.Math.get("sin"), "function", ["x"]);
     attachType2(Global.Math.get("sinh"), "function", ["x"]);
@@ -6174,7 +6589,6 @@
   };
 
   // src/index.ts
-  console.log("\u{1F525}\u{1F525}\u{1F525} BLPP v999 LOADED \u{1F525}\u{1F525}\u{1F525}");
   (function(Scratch2) {
     const color = "#808080";
     const id = "lpp";
@@ -6183,6 +6597,30 @@
     }
     const vm = Scratch2.vm;
     const runtime = vm.runtime;
+    globalThis.vm = vm;
+    function flowNumber(value) {
+      if (value instanceof LppValue || value instanceof LppReference) {
+        const v = asValue(value);
+        if (v instanceof LppConstant) {
+          if (typeof v.value === "number") return v.value;
+          if (typeof v.value === "string") {
+            const n3 = Number(v.value);
+            return Number.isFinite(n3) ? n3 : 0;
+          }
+          if (v.value === null) return 0;
+        }
+        const n2 = Number(v.toString());
+        return Number.isFinite(n2) ? n2 : 0;
+      }
+      const n = Number(value);
+      return Number.isFinite(n) ? n : 0;
+    }
+    function flowBoolean(value) {
+      if (value instanceof LppValue || value instanceof LppReference) {
+        return asBoolean(asValue(value));
+      }
+      return Boolean(value);
+    }
     const BlocklyExtension = defineExtension(
       id,
       color,
@@ -6242,6 +6680,22 @@
     class LppExtension {
       util;
       constructor() {
+        const hats = runtime._hats;
+        if (!hats) {
+          ;
+          runtime._hats = {};
+        }
+        ;
+        runtime._hats["lpp_main"] = {
+          edgeActivated: false,
+          restartExistingThreads: true
+        };
+        const _greenFlag = runtime.greenFlag;
+        runtime.greenFlag = function() {
+          const result = _greenFlag.call(this);
+          this.startHats("lpp_main");
+          return result;
+        };
         const _emit = runtime.emit;
         runtime.emit = (event, ...args) => {
           const blacklist = ["SAY", "QUESTION"];
@@ -6802,6 +7256,24 @@
         setActiveTarget(util.target);
         return obj;
       }
+      constructLiteral(args, util) {
+        this.util = util;
+        setActiveTarget(util.target);
+        switch (args.value) {
+          case "null":
+            return new LppConstant(null);
+          case "true":
+            return new LppConstant(true);
+          case "false":
+            return new LppConstant(false);
+          case "NaN":
+            return new LppConstant(NaN);
+          case "Infinity":
+            return new LppConstant(Infinity);
+          default:
+            throw new Error("lpp: unknown literal");
+        }
+      }
       constructArray(args, util) {
         try {
           const { thread } = util;
@@ -7082,6 +7554,68 @@
         } catch (e) {
           this.handleError(e);
         }
+      }
+      // ============ Flow control (native Scratch-style primitives) ============
+      // These blocks reuse the VM sequencer's built-in branch/loop/timer
+      // machinery (util.startBranch / stackFrame / yield). Conditions and
+      // numbers arrive as lpp values, so they are converted with flowBoolean /
+      // flowNumber. Returning nothing lets the sequencer advance normally.
+      main(_args, util) {
+        this.util = util;
+        setActiveTarget(util.target);
+        util.startBranch(1, false);
+        return true;
+      }
+      wait(args, util) {
+        this.util = util;
+        setActiveTarget(util.target);
+        if (util.stackTimerNeedsInit()) {
+          const duration = Math.max(0, 1e3 * flowNumber(args.DURATION));
+          util.startStackTimer(duration);
+          vm.runtime.requestRedraw();
+          util.yield();
+        } else if (!util.stackTimerFinished()) {
+          util.yield();
+        }
+      }
+      repeat(args, util) {
+        this.util = util;
+        setActiveTarget(util.target);
+        const times = Math.round(flowNumber(args.TIMES));
+        const frame = util.stackFrame;
+        if (typeof frame.loopCounter === "undefined") {
+          frame.loopCounter = times;
+        }
+        frame.loopCounter--;
+        if (frame.loopCounter >= 0) {
+          util.startBranch(1, true);
+        }
+      }
+      forever(_args, util) {
+        this.util = util;
+        setActiveTarget(util.target);
+        util.startBranch(1, true);
+      }
+      if(args, util) {
+        this.util = util;
+        setActiveTarget(util.target);
+        if (flowBoolean(args.CONDITION)) util.startBranch(1, false);
+      }
+      ifElse(args, util) {
+        this.util = util;
+        setActiveTarget(util.target);
+        if (flowBoolean(args.CONDITION)) util.startBranch(1, false);
+        else util.startBranch(2, false);
+      }
+      waitUntil(args, util) {
+        this.util = util;
+        setActiveTarget(util.target);
+        if (!flowBoolean(args.CONDITION)) util.yield();
+      }
+      repeatUntil(args, util) {
+        this.util = util;
+        setActiveTarget(util.target);
+        if (!flowBoolean(args.CONDITION)) util.startBranch(1, true);
       }
       nop({ value }, util) {
         const { thread } = util;

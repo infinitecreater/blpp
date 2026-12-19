@@ -76,6 +76,48 @@ export function Command(
   }
 }
 /**
+ * Middleware to set a block as a hat (event starter).
+ *
+ * A hat has no previous statement (nothing can be connected above it) but
+ * exposes a next statement so a script can be attached below it. The actual
+ * hat rendering comes from the VM converting `blockType: 'hat'` into a
+ * Blockly definition without a previous statement.
+ * @param fn Function.
+ * @returns Processed function.
+ */
+export function Hat(
+  fn: (
+    Blockly: BlocklyInstance,
+    block: Block
+  ) => BlockMap | ((...args: never[]) => unknown),
+  isTerminal: boolean = false
+): BlockDescriptor {
+  const prepatch = (Blockly: BlocklyInstance, block: Block) => {
+    block.setNextStatement(!isTerminal)
+    block.setOutputShape(Blockly.OUTPUT_SHAPE_SQUARE)
+  }
+  return {
+    init(Blockly, block) {
+      const map = fn(Blockly, block)
+      if (typeof map === 'function') {
+        return (...args: never[]) => {
+          prepatch(Blockly, block)
+          return map(...args)
+        }
+      } else if (map.init) {
+        const _init = map.init
+        map.init = (...args: never[]) => {
+          prepatch(Blockly, block)
+          return _init(...args)
+        }
+      }
+      return map
+    },
+    type: 'hat'
+  }
+}
+
+/**
  * Middlewares to set a block as reporter.
  */
 export namespace Reporter {
