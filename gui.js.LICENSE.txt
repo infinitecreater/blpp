@@ -10,17 +10,6 @@ object-assign
 @license MIT
 */
 
-/* @license
-Papa Parse
-v5.7.2
-https://github.com/mholt/PapaParse
-License: MIT
-*/
-
-/* @license twgl.js 4.24.0 Copyright (c) 2015, Gregg Tavares All Rights Reserved.
-Available via the MIT license.
-see: http://github.com/greggman/twgl.js for details */
-
 /*!
 	  Copyright (c) 2016 Jed Watson.
 	  Licensed under the MIT License (MIT), see

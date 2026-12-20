@@ -1,16 +1,16 @@
-# LPP Scratch
+# blpp
 
-A customized Scratch 3 GUI whose toolbox keeps only flow/control blocks and the `lpp` extension. The `lpp` extension adds a unified Canvas API for drawing on the stage (current sprite costumes, shapes, text) plus the language builtins (JSON, Math, Canvas).
+A block-based programming IDE built on the lpp language extension. The toolbox keeps only the `blpp` extension (flow control + language builtins), with sprites and stage removed and costumes/audio managed together in a unified folder tree.
 
 ## Live site
 
-GitHub Pages: <https://infinitecreater.github.io/lpp-scratch/>
+GitHub Pages: <https://infinitecreater.github.io/blpp/>
 
 ## Repository layout
 
 - Repository root: the built static site served by GitHub Pages (`index.html`, `gui.js`, `static/`, `chunks/`, `extension-worker.js`).
-- `source/lpp-extension/`: lpp extension source (`D:\lpp-scratch-main`) including Canvas, try/catch fixes and the DeepSeek bug fixes.
-- `source/scratch-gui/`: customized Scratch GUI source (`D:\lpp-scratch-gui`) with the trimmed toolbox and unsandboxed lpp registration.
+- `source/lpp-extension/`: blpp/lpp extension source (`D:\blpp-main`).
+- `source/scratch-gui/`: customized GUI source (`D:\blpp-gui`) with the trimmed toolbox and unsandboxed blpp registration.
 
 ## Rebuild
 
