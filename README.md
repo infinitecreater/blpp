@@ -1,6 +1,6 @@
 # blpp
 
-A block-based programming IDE built on the lpp language extension. The toolbox keeps only the `blpp` extension (flow control + language builtins), with sprites and stage removed and costumes/audio managed together in a unified folder tree.
+A block-based programming IDE built on the lpp language extension. The toolbox keeps only the `blpp` extension (flow control + language builtins); the stage is retained for rendering and Canvas drawing, sprites are removed, and costumes/audio are managed together in a unified folder tree.
 
 ## Live site
 
